@@ -68,8 +68,13 @@ cataloguing tradition.
 
 **38 of the 45 misses (1,851 of 1,903 records) resolve against variants Kima
 already holds** — so a plain variant lookup beats the folding above and is safer,
-since it needs no aggressive consonantal collapse. Only **2 places** in the whole
-dataset are absent from Kima in any form. See
+since it needs no aggressive consonantal collapse. Only 2 places looked absent from Kima,
+and **checking NLI's MARC retired both**: Wekelsdorf is a dual imprint whose
+`[פראג]` BHB truncated away (→ Kima 638, Q1085), and "Belozerka 1796" is an
+imprint NLI flags as **falsified** (`מקום הדפוס והתאריך מזוייפים`), really
+Russia-Poland c. 1830 and outside the pre-1800 scope.
+
+**Not one place in this dataset is missing from Kima.** See
 [data/donations/README.md](../data/donations/README.md).
 
 **(c) Not a place at all** — `S. l.` / `חסר מקום דפוס` (3) and `Russia-Poland`
@@ -115,3 +120,36 @@ second), so taking `[0]` discards nothing. The 961 distinct `260 $a` spellings
 are press spellings of the same 197 places, not additional places — confirmed by
 checking every raw spelling that maps to more than one normalised value: all 33
 are normalisation noise, not genuine ambiguity.
+
+---
+
+## 7. Falsified imprints: `951` propagates the lie
+
+Checking the two "new place" candidates against NLI turned up a scope problem.
+**14 pre-1800 records carry an imprint place or date that NLI flags as falsified**
+(`data/derived/false_imprints.tsv`), and the normalised `951 $a` repeats the
+fake rather than the true place:
+
+| `951` says | NLI note says | records |
+|---|---|--:|
+| Belozerka 1796 | place *and* date false; Russia-Poland **c. 1830** | 1 |
+| Offenbach 1729 | title page says Amsterdam; really **Offenbach** | 1 |
+| Sulzbach 1791 | title page false; really **Dyhernfurth 1798** | 1 |
+| Sulzbach 1797 | date probably false; really **early 19th c.** | 3 |
+| Venice 1587/1626 | false title pages; really **Mantua 1676** | 2 |
+| Zholkva 1782 | forged year; really **1802** | 1 |
+| Russia-Poland c.1800 | title page says Zholkva, "probably not printed there" | 1 |
+| Hanau 1629 | title page gives **Basel** (false) | 1 |
+| Amsterdam 1714/1736/1699 | forged title pages or printer name | 3 |
+
+Two consequences:
+
+1. **At least ~5 of these are not pre-1800 at all** (Belozerka c. 1830, three
+   Sulzbach c. 1800s, Zholkva 1802). The 10,774 count is a *catalogued* pre-1800
+   figure, not a true one.
+2. For a place-of-printing analysis the `951` value is **wrong, not merely
+   imprecise**, in the cases where the real town is known and different
+   (Offenbach↔Amsterdam, Sulzbach↔Dyhernfurth, Venice↔Mantua).
+
+These are few enough to handle by hand, but they should be flagged in any
+geography built from this dataset rather than silently plotted.

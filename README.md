@@ -120,11 +120,14 @@ Poryck → Pavlivka). Excluding the 29 records that name no place (`S. l.`,
 `Russia-Poland`), the real ceiling is **99.7%**.
 
 Kima's *variant* table settles it: **38 of the 45 misses (1,851 records) resolve
-against spellings Kima already holds**, contributed by NLI/NILA. Only **2 places
-in the entire dataset** are absent from Kima in any form. So Hebrew-script
-toponyms are **not** this project's contribution to the gazetteer — that
-assumption was wrong, and [data/donations/](data/donations/README.md) records
-what little remains.
+against spellings Kima already holds**, contributed by NLI/NILA. The two places that still looked
+absent were both retired by checking NLI's MARC: one is a dual imprint whose
+second place BHB truncated away, the other an imprint NLI flags as **falsified**
+and really c. 1830. **Not one place in this dataset is missing from Kima.**
+
+So Hebrew-script toponyms are **not** this project's contribution to the
+gazetteer — that assumption was wrong. What remains is a set of press spellings:
+[data/donations/](data/donations/README.md).
 
 **82.3% was a floor set by byte equality, not by Kima's coverage.** Full
 resolution table, with QIDs: [docs/place-match-residue.md](docs/place-match-residue.md).

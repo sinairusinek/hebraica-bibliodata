@@ -7,6 +7,8 @@ Kima.** The Kima API is read-only and hand-off is manual, per `skills/kimatch/SK
 
 The original hypothesis — that BHB's German/Yiddish exonyms (Dyhernfurth, Danzig,
 Poryck…) were missing from Kima and were this project's contribution — **is false.**
+After checking NLI, **not one place in the dataset is missing from Kima.** The only
+contribution is a set of press *spellings* (`variant_candidates.tsv`).
 
 Checking the 150k-row variant table (not just place primaries) shows Kima already
 holds the Hebrew-script forms, *including BHB's exact spellings*:
@@ -32,12 +34,27 @@ nothing — because nothing is missing.
 
 ## Files
 
-### `new_place_candidates.tsv` — 2 rows
-The only places not in Kima in any form. Both are single-record imprints with a
-named press, so they are real printing towns, not catalogue noise.
-**Neither is confirmed**: `confidence` is `UNVERIFIED` / `PLAUSIBLE` and both need
-a historical source before donating. Do not submit a coordinate on the strength of
-a name resemblance.
+### `new_place_candidates.tsv` — 2 rows, **both WITHDRAWN**
+
+Checked against NLI's own MARC (keyless IIIF, `iiif.nli.org.il/IIIFv21/marc/bib/<id>`).
+Both collapsed. **Zero places in this dataset are missing from Kima.**
+
+**Wekelsdorf (NLI 990019941170205171) — not a new place.**
+NLI's `260 $a` reads `וועקילש דארף ; [פראג]` — a **dual imprint**, with Prague
+supplied in brackets by the cataloguer. **BHB truncated at the semicolon and lost
+`[פראג]`.** NLI `008/15-17` = `xr` (Czechoslovakia). This matches the Jewish
+Encyclopedia's account of a Prague firm finishing the maḥzor at Wekelsdorf with
+vol. 2 in 1680. → attach to **Kima 638 פראג / Prague (Q1085)**.
+
+**Belozerka (NLI 990018499160205171) — a forged imprint, and out of scope.**
+NLI `500 $a`: **`מקום הדפוס והתאריך מזוייפים`** — *"the place of printing and the
+date are falsified."* A second note: `הספר נדפס ברוסיה-פולין בערך בשנת תק"ץ` —
+actually printed in Russia-Poland **c. 1830**. `008/15-17` = `un` (undetermined).
+→ do not donate; and the record does not belong in a pre-1800 slice at all.
+
+**Lesson:** a place that is absent from a gazetteer is more often a catalogue
+artifact — a truncation, or a deliberate forgery — than a real gap. Check the
+source catalogue before proposing any new place.
 
 ### `variant_candidates.tsv` — 117 rows, 97 clean / 20 flagged
 BHB `260 $a` transcribed spellings absent from Kima for a place Kima already has.
