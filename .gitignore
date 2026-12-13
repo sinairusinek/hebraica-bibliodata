@@ -1,0 +1,16 @@
+# Large source exports — fetched/derived locally, never committed.
+data/raw/*
+!data/raw/.gitkeep
+*.xml
+*.jsonl
+*.jsonl.gz
+*.zip
+# Big derived tables (regenerate with scripts/)
+data/derived/*.tsv
+!data/derived/.gitkeep
+# Keep small, curated tables explicitly with `git add -f`
+
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
