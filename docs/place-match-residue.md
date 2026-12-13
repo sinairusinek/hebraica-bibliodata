@@ -212,3 +212,57 @@ coordinates, not a name.
 **Implication for the 82.3%:** it measured *string agreement*, not correctness.
 Rows that still cannot be resolved are marked `IMPLAUSIBLE_PLACE_MATCH` and emit
 no coordinate, rather than a false one.
+
+---
+
+## 9. Addendum (2026-12-13, later session): the residue is now resolved
+
+The 11 misses of §3 and the wrong matches of §8 are **fixed in the data**, not
+only documented. `data/curated/place_corrections.tsv` now carries **22 rows**,
+each verified against Kima for name *and* QID, and each keyed on BHB's actual
+`951` values.
+
+| | before | after |
+|---|--:|--:|
+| record coverage | 94.3% | **99.7%** (10,743/10,773) |
+| rows outside the plausibility box | 418 records | **0** |
+| probe rows with a valid QID | 187 | **198** (165 distinct) |
+
+**Nine further wrong matches were found** that §8's plausibility box did not
+catch, and they matter because three are new failure modes:
+
+- **A plausible homograph in the wrong country.** `Grodno` matched `Q673875`, a
+  real Polish *village* named Grodno at 53.97/14.53 — in the Baltic, 600 km from
+  the Hebrew press. Kima's coordinates agree with Wikidata *exactly*, so the pair
+  is internally consistent and **only the country betrays it**. A lat/lon box
+  passes it; so does a coordinate-drift check. The press is Hrodna, Belarus
+  (Kima 882, `Q181376`).
+- **`fold_heb` false positives**, exactly as §3a warns: `טינגן`→Tianjin **China**,
+  `קושטא`→Key West **Florida**, `קליוה`→Hekla **Iceland** (a volcano). Three of
+  the nine. This is the concrete argument for preferring variant lookup to the
+  consonantal fold in production.
+- **Homographs among the no-QID rows**, which survived because there was no QID
+  to check: `Koenigsberg`→Kongsberg **Norway**, `Oxford`→Oxford **Ohio**,
+  `Ostrog`→Ostra **Italy**, `Guadalajara`→Guadalajara **Mexico**,
+  `Chufut Kale`→Kala **Mali** (lat −4.7, the Congo basin).
+
+Two process notes worth keeping:
+
+1. **A Kima id must be verified before it is written into a correction.** A first
+   draft of the Grodno row pointed at Kima 1241, which is **Chichi Island,
+   Japan** — the same class of error the row was fixing. Every target is now
+   checked programmatically for name and QID before the file is written.
+2. **`raw_string` must be BHB's own text.** Two correction rows initially carried
+   Hebrew forms written by hand (`צופוט קלה` where BHB has `קלה`, `אוסטרוג` where
+   BHB has `אוסטרה`). The Kima targets were right, but the key is BHB's string,
+   and it now feeds `place_mappings.raw_string`. All rows are audited against the
+   raw `951` of every record.
+
+### The one place where the romanised form is not a safe key
+
+`place_mappings.raw_string` is UNIQUE, and keying it on the romanised form alone
+**collides**: NLI normalises `קושטא` (Istanbul) to romanised `Izmir` in 3 records,
+while `אזמיר` (İzmir, `Q35997`) carries the same romanisation for 65. One string,
+two towns. `scripts/convert_to_cost.py` keys on the Hebrew + romanised **pair**,
+which is what actually identifies a BHB place — `951` supplies both by design.
+This is §5's normalisation error becoming a load-time failure.

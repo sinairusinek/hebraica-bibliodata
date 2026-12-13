@@ -199,31 +199,50 @@ relabels printers as publishers on a naive merge.
 
 ## Status and open questions
 
-Done: source data assembled, place profiling, Kima probe, target schema identified.
+Done: source data assembled, place profiling, Kima probe, target schema
+identified, **printer extraction**, **GeoNames↔Wikidata reconciliation**, and a
+**working converter to the `cost-biblio-ds` load shape**.
+
+Place coverage is now **99.7% (10,743/10,773)** — the documented ceiling. The
+residual 68 records are the floor: 29 name no place at all (`S. l.`,
+`Russia-Poland`), and Mezhirov's Kima row is empty.
 
 Open:
 
-1. Extract **printer/publisher** from `260` — honouring the `$f` → `$b` trap.
-2. Run the kimatch cascade over the 11 still-unmatched pairs (was 45; folding and
-   variant lookup resolved the rest — see [docs/place-match-residue.md](docs/place-match-residue.md)).
-3. ~~Bridge ULI `doc_number` ↔ Alma MMS ↔ `bhb_id`~~ — **done** (`scripts/build_bridge.py`,
-   8,469 of 10,774 records, 78.6%; the key is derivable from the MMS id, so no
-   lookup is needed — the old ULI Aleph endpoint is dead). Whether this actually
-   saves rematching is still open: the DiJeSt sheet is the matched subset only.
-4. **Reconcile GeoNames against Wikidata.** Our Wikidata ids are far more
-   reliable than our GeoNames ids: of the 187 matched places with a valid QID,
-   only 155 carry a GeoNames id and **32 (679 records) have none**. Verify the
-   155 against Wikidata `P1566` and derive the missing 32 from it. Note some QIDs
-   return two GeoNames ids (e.g. `Q6837` Wittenberg), so a take-first rule is not
-   safe. See [docs/target-schema.md](docs/target-schema.md) for why this matters
-   at load time (`geonames_id` is UNIQUE).
-5. **Define "Central Europe."** BHB's largest imprint places are Venice, Amsterdam,
-   Istanbul and Thessaloniki — a Jewish print geography that does not respect the
-   Action's boundaries. Whether to filter to the Action's remit or carry the whole
-   set and let the comparison show the difference is a question for the group.
-6. Agree the contribution shape with the `cost-biblio-ds` maintainers — the
-   schema itself is settled ([docs/target-schema.md](docs/target-schema.md));
-   only the delivery format is open.
+1. ~~Extract **printer/publisher** from `260`~~ — **done**
+   (`scripts/extract_imprint.py` → `data/derived/imprints.tsv`), honouring the
+   `$f`→`$b` trap: 8,860 named printers, written to a *printer* slot.
+   **2,976 distinct printer strings are catalogue forms, not entities** —
+   clustering them is the next real task (see 2).
+2. **Cluster printers into authorities.** `Bragadina` (160) and `Bragadin` (114)
+   are one Venetian press; Hebrew forms vary by patronymic and place epithet.
+   Friedberg's *תולדות הדפוס העברי* is organised by town → press → active dates
+   and is the natural authority; two volumes are on disk as HebrewBooks scans, so
+   this needs OCR/HTR (pilot and measure before quoting — see
+   [docs/next-session-prompt.md](docs/next-session-prompt.md)).
+3. ~~Run the kimatch cascade over the 11 still-unmatched pairs~~ — resolved by
+   hand instead; see [docs/geonames-reconciliation.md](docs/geonames-reconciliation.md).
+4. ~~Bridge ULI `doc_number` ↔ Alma MMS ↔ `bhb_id`~~ — **done**
+   (`scripts/build_bridge.py`, 8,469 of 10,774, 78.6%). Whether this saves
+   rematching is still open: the DiJeSt sheet is the matched subset only.
+5. ~~**Reconcile GeoNames against Wikidata**~~ — **done**
+   (`scripts/reconcile_geonames.py`). 179 of 197 places confirmed or completed;
+   26 gained a GeoNames id. Found that Kima's GeoNames id for **Lübeck is in
+   Australia**, and that "disagreement" is mostly a populated-place vs ADM3
+   commune mismatch, not an error. Details:
+   [docs/geonames-reconciliation.md](docs/geonames-reconciliation.md).
+6. **Define "Central Europe."** BHB's largest imprint places are Venice,
+   Amsterdam, Istanbul and Thessaloniki — a Jewish print geography that does not
+   respect the Action's boundaries. Whether to filter to the Action's remit or
+   carry the whole set and let the comparison show the difference is a question
+   for the group.
+7. Agree the contribution shape with the `cost-biblio-ds` maintainers. The schema
+   is settled and the converter runs; what is open is whether BHB arrives as a PR
+   of load CSVs, a SQL dump, or an upstream importer — and whether
+   `place_mappings.raw_string` should be namespaced (we namespace `BHB:` by
+   default; `--no-namespace` turns it off).
+8. **Decide authors.** `authority_authors` / `author_mappings` are unpopulated;
+   BHB `100 $a` would feed them.
 
 ## Licence and credit
 

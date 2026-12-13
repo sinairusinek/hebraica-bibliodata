@@ -4,124 +4,185 @@ Copy everything below the line into a new Claude Code session in this repo.
 
 ---
 
-Repo: `~/Documents/GitHub/hebraica-bibliodata`, branch `master`, working tree
-clean at `f596ecd`. Read `CLAUDE.md`, `README.md`, `docs/target-schema.md` and
-`docs/place-match-residue.md` before changing anything — they record findings you
-should not re-derive.
+Repo: `~/Documents/GitHub/hebraica-bibliodata`, branch `master`. Read
+`CLAUDE.md`, `README.md`, `docs/target-schema.md`,
+`docs/place-match-residue.md` (**including §9**) and
+`docs/geonames-reconciliation.md` before changing anything. They record findings
+you should not re-derive.
 
-## Three tasks, in this order
+## What is already done — do not rebuild
 
-### 1. GeoNames ↔ Wikidata reconciliation (do this first — it is self-contained)
+All three tasks of the previous handoff are **complete and committed**:
 
-**Our Wikidata ids are much more reliable than our GeoNames ids.** Treat Wikidata
-as the authority and GeoNames as the thing to be checked and completed.
+| | script | output |
+|---|---|---|
+| GeoNames ↔ Wikidata reconciliation | `scripts/reconcile_geonames.py` | `data/curated/geonames_reconciliation.tsv` |
+| Printer extraction from MARC `260` | `scripts/extract_imprint.py` | `data/derived/imprints.tsv` |
+| Converter to `cost-biblio-ds` | `scripts/convert_to_cost.py` | `data/cost/` |
 
-Of our 197 distinct places (`data/derived/places_probe.tsv`), 187 carry a valid
-`Q…` id. Of those, **155 also carry a GeoNames id and 32 do not** (679 records
-affected, led by Frankfurt an der Oder 229 and Altona 120).
+Place coverage is now **99.7% (10,743/10,773)** — the documented ceiling — and
+**no row falls outside the plausibility box** (was 418 records).
+`data/curated/place_corrections.tsv` holds **22 verified rows**.
 
-Write `scripts/reconcile_geonames.py` that:
-
-- **Verifies** the 155 existing GeoNames ids against Wikidata property **`P1566`**
-  (GeoNames ID) and reports every disagreement — do not silently overwrite.
-- **Derives** the missing 32 from `P1566`.
-- Writes a curated table (suggest `data/curated/geonames_reconciliation.tsv`)
-  with, per place: kima_id, QID, existing GeoNames id, Wikidata's GeoNames id,
-  and a verdict (`agree` / `disagree` / `derived` / `absent_in_wikidata`).
-
-Verified working method, keyless and free — no API key, no cost:
+The converter's UNIQUE and FK constraints are asserted on every run and all pass.
+Re-run the whole chain with:
 
 ```bash
-# single
-curl -s "https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=Q4024&property=P1566&format=json"
-# batch, up to 50 ids per call
-curl -s "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1630|Q2814|Q22690&props=claims&format=json"
+python3 scripts/profile_places.py --fold -o data/derived/places_probe.tsv
+python3 scripts/reconcile_geonames.py
+python3 scripts/extract_imprint.py
+python3 scripts/convert_to_cost.py
 ```
 
-Spot-checked results: `Q4024`→2925535, `Q1630`→2911296, `Q2814`→2911516,
-`Q22690`→2994160, `Q43014`→6543229.
+**`profile_places.py` must be run with `--fold`.** The committed probe was
+generated that way; without the flag it silently loses 32 fold-matched places. A
+previous session regenerated it without `--fold` and had to restore it.
 
-**Three traps, already found:**
+---
 
-1. **Some QIDs return two GeoNames ids** — `Q6837` (Wittenberg) gives
-   `['6548975','7303020']`. A take-first rule is wrong; report the ambiguity and
-   let a human pick, consistent with how this repo handles everything else.
-2. **Kima's `WikiData_Id` column is dirty.** 1,622 of 48,124 rows hold a 9-digit
-   number instead of a `Q…` id (their `VIAF_ID` is `NULL`, so the provenance is
-   unclear), and 42 have leading whitespace. Validate with
-   `re.fullmatch(r'Q\d+', v.strip())` before calling Wikidata. Only 2 of *our*
-   places are affected and both are known problems (Ostrog, Mezhirov).
-3. **Some of our QIDs point at an administrative unit, not a town** — e.g.
-   `Grodno → Q673875 "Grodno (Poland : Powiat)"`. Flag those; a Powiat's GeoNames
-   id is not the town's. This is the same class of error as §8 of
-   `docs/place-match-residue.md`.
+## Task 1 — Cluster printers into authorities (the big one)
 
-**Mezhirov** is the one place where Kima itself is incomplete: Kima 88897 has
-neither QID nor coordinates. If Wikidata can supply both, that is a genuine
-donation candidate — the only one found so far besides press spellings.
+`data/derived/imprints.tsv` has **8,860 named printers in 2,976 distinct
+strings**. Those strings are **catalogue forms, not entities**, and the count is
+an *upper bound on presses*, not a figure to quote.
 
-### 2. Extract printer/publisher from MARC `260`
+Known conflations:
 
-Not done anywhere yet, and the converter needs it for
-`bibliographic_records.other_publication_info`.
+- `Bragadina` (160) and `Bragadin` (114) are **one** Venetian press — Italian
+  inflection (*stamperia Bragadina*). Same for `Vendramina`/`Vendramin`.
+- Hebrew forms vary by patronymic and place epithet:
+  `יצחק מפרוסטיץ` ~ `יצחק בן אהרן מפרוסטיץ` ~ `יצחק בן אהרן`.
+- A trailing `מדפיס` ("printer") survives on some names.
 
-**The trap is in `CLAUDE.md` and it is the whole point:** in the 2025 Alma export
-the old manufacturer subfield `260 $f` migrated into the publisher slot `260 $b`.
-A naive `260b → publisher` mapping **relabels printers as publishers**. Map the
-old `$f` to the printer slot. Verify against the raw record before trusting any
-field, and state what you did in the script's docstring, per this repo's
-convention.
+Use the repo's `skills/entity-matching` decision procedure. This is the same
+multilingual, cross-script problem as the places, but **harder**: there is no
+`951`-equivalent normalised field and no gazetteer with QIDs. Ship a review queue
+with per-row flags, human-in-the-loop, per this repo's convention. **A wrong
+merge is worse than none.**
 
-### 3. Write the converter to `cost-biblio-ds` shape
+### Friedberg is on disk — and is the natural authority
 
-Target schema is **settled and documented** in `docs/target-schema.md` — read it
-rather than re-deriving. `ULB-Darmstadt/cost-biblio-ds` is **public**; the full
-SQLAlchemy definition is at `src/models.py`:
+The user asked about this. Ḥayyim Dov Ber Friedberg's survey is organised
+**by town → press → active date range**, which is exactly the shape needed:
+
+| file | title | pages |
+|---|---|--:|
+| `~/Downloads/Hebrewbooks_org_36965.pdf` | תולדות הדפוס העברי | 127 |
+| `~/Downloads/Hebrewbooks_org_36967.pdf` | תולדות הדפוס העברי בפולניה | 202 |
+
+Author metadata confirms `פרידברג, חיים דובעריש`. **Not yet processed, and not in
+the repo** (`data/raw/` is git-ignored; symlink them as the Alma XML is, or
+`git add -f`).
+
+Three things to settle before touching them:
+
+1. **Check for missing volumes.** 127 pages is likely one part of a multi-volume
+   survey (the Italy/Levant and Central-Europe volumes may be separate). Search
+   HebrewBooks before treating these two as complete coverage — the German and
+   Italian presses are the bulk of this corpus and Poland is only one volume.
+2. **These are scans → OCR/HTR on Hebrew print.** That is the expensive step.
+   **Pilot and measure before quoting any cost, and get explicit approval for a
+   budget before a full run** (CLAUDE.md, and the user's standing global rule).
+   Report tokens/pages per unit and the price per million assumed.
+3. Consider whether the *index* (town → press) is enough. Extracting only the
+   structured back-matter may give most of the authority value for a fraction of
+   the pages. **Ask the user before deciding scope.**
+
+---
+
+## Task 2 — Decide the contribution shape with the maintainers
+
+The schema is settled and the converter runs; only the **delivery** is open.
+`ULB-Darmstadt/cost-biblio-ds` is public.
 
 ```bash
 gh api repos/ULB-Darmstadt/cost-biblio-ds/contents/src/models.py --jq .content | base64 -d
+gh api repos/ULB-Darmstadt/cost-biblio-ds/contents/scripts/05_generate_load_files.py --jq .content | base64 -d
 ```
 
-(`collected_data.sql` in that repo is a **Git LFS pointer** to a 121 MB dump, not
-fetchable by a plain raw.githubusercontent request.) Their
-`src/importer_marcxml.py` is the closest precedent for a MARC source — read it
-before choosing an output format.
+Note **both `collected_data.sql` and `data/data_preparation/06_curated/places_final.csv`
+are Git LFS pointers** (121 MB and 390 MB) — not fetchable by a plain raw request,
+so their real curated file cannot be inspected. The column names in
+`convert_to_cost.py` were taken from what `05_generate_load_files.py` *reads*.
 
-Emit load files in the shape their `scripts/05_generate_load_files.py` expects
-(`places_authority.csv`, `places_mapping.csv` in `data/authority/`).
+Two questions genuinely need them, and both are **the user's call to put to the
+maintainers**, not ours to decide unilaterally:
 
-**Constraints that will break a naive load — all five are in `docs/target-schema.md`:**
+1. **Namespacing.** `place_mappings.raw_string` is UNIQUE across *all* source
+   libraries, so a bare `ווארשא` could collide with another project's row. We
+   namespace `BHB:` by default; `--no-namespace` turns it off. One flag, one
+   place to change.
+2. **Delivery**: a PR of load CSVs, a SQL dump, or an upstream importer like
+   their `src/importer_marcxml.py` (the closest precedent, since BHB is MARC).
 
-- `authority_places.wikidata_id` is **UNIQUE**, but **23 QIDs are shared by more
-  than one BHB place string** (Venice/Vnice, Thessaloniki/Tessaloniki). Emit
-  **one row per QID** and send the several raw strings to `place_mappings`.
-- `geonames_id` is **UNIQUE** and 27–32 places lack one → write **`NULL`, never
-  `''`** (Postgres permits many NULLs, only one empty string).
-- `place_mappings.raw_string` is UNIQUE across **all** source libraries.
-- `language` is `String(20)` and **singular**; 1,829 BHB records are multilingual.
-- `publication_date` is a real `Date`; BHB dates are often `[תק"ס 1800, בערך]`.
-  Keep the verbatim string in `publication_date_string` and leave the Date NULL
-  where the year is not certain.
+---
 
-**Exclude or flag the 14 forged imprints** (`data/derived/false_imprints.tsv`) —
-NLI says the place or date is falsified and ~5 are not pre-1800 at all.
-`scripts/make_sample.py` already shows the pattern via its `imprint_suspect`
-column.
+## Task 3 — Smaller, well-defined items
 
-## Standing conventions in this repo
+- **Authors.** `authority_authors` / `author_mappings` are unpopulated. BHB
+  `100 $a` would feed them; the converter has no author pass at all. Same
+  one-row-per-QID + mapping pattern as places. Needs a name authority (VIAF/NLI)
+  to be worth more than raw strings.
+- **Nine places need a human to pick a GeoNames id** (`ambiguous_wikidata` in
+  `geonames_reconciliation.tsv`): Wittenberg, Altdorf, Adrianople, Jena, Giessen,
+  Kiel, Lübeck, Worms. In each pair the lower id is the settlement, but **do not
+  apply that as a rule** — Naples/Napoli are consecutive ids, so the range is not
+  a reliable tell.
+- **Do not load Kima's GeoNames id for Lübeck** (`2159409` = Lubeck,
+  **Australia**). The QID is correct; only the GeoNames id is wrong.
+- **Mezhirov** is the one real donation candidate
+  (`data/donations/coordinate_candidates.tsv`): Kima 88897 has NULL QID,
+  GeoNames, lat *and* lon; `Q4288782` supplies coordinates but no `P1566`.
+  Hand-off to Kima is **manual** — the API is read-only.
+- **Three places have no `country_qid`** (contested: Crimea). Left empty on
+  purpose rather than coin-flipped.
+- **Decide "Central Europe."** Still open, still a question for the group, not a
+  technical one: BHB's largest presses are Venice, Amsterdam, Istanbul and
+  Thessaloniki.
 
-- **Human-in-the-loop.** Nothing is auto-pushed to Kima; the Kima API is
-  read-only and donations are handed over manually. Ship review queues with
-  per-row flags, where a clean flag means "no automated red flag", not "verified".
-- **Verify before asserting.** Several claims this session were wrong on first
-  pass — a place "absent from Kima" was present under its Hebrew or modern name;
-  an exact string match put 120 Altona imprints in **Kansas**. Check the Hebrew
-  primary *and* the variants table (`Kima-Variants-20250929.tsv`, 150k rows), not
-  just the places CSV, before concluding anything is missing.
+---
+
+## Traps that cost time this session
+
+1. **`profile_places.py` needs `--fold`** (above). Check `how` column
+   distribution against `git show HEAD:data/derived/places_probe.tsv` if a
+   regenerated probe looks worse.
+2. **Verify a Kima id before writing it into a correction.** A draft Grodno row
+   pointed at Kima 1241 = **Chichi Island, Japan** — the very error class it was
+   fixing. Every target is now checked programmatically for name *and* QID.
+3. **`raw_string` must be BHB's own `951` text**, not a Kima label or a form you
+   reconstructed. Two rows initially carried hand-written Hebrew (`צופוט קלה`
+   where BHB has `קלה`). Audited now; keep it that way.
+4. **The `260 $f`→`$b` trap cannot be verified against today's NLI.** Current NLI
+   records carry **no `$f` at all**, and their `$b` has been edited independently
+   since (brackets expanded; printers replaced by `[מוציא לאור לא ידוע]`). The
+   migration is only visible against the **old** BHB export, which the Margins
+   merge report measured: new `$b` == old `$f` in 10,333 records vs old `$b` in
+   304. A session re-checking against NLI would wrongly conclude the trap is not
+   real. Internal evidence: 70.1% of `$b` values open with `דפוס` ("press of").
+5. **Wikidata `P17` returns the full historical sequence of states** —
+   Chufut-Kale lists seven. Drop statements with an end time (`P582`) and prefer
+   `rank=preferred`; that leaves one country for 154 of 158 QIDs.
+6. **Wikidata ids guessed from memory are wrong.** `Q170069` (guessed for Hrodna)
+   does not exist; the city is `Q181376`, found via `wbsearchentities`. Search,
+   never recall.
+7. For a **single** id, `wbgetentities&ids=Q123` needs the `|` URL-encoded if you
+   build the list by joining — an unencoded bare `|` silently returns `missing`.
+
+## Standing conventions
+
+- **Human-in-the-loop.** Nothing is auto-pushed to Kima; the API is read-only.
+  Review queues carry per-row flags, where a clean flag means "no automated red
+  flag", **not** "verified".
+- **Verify before asserting.** Several claims were wrong on first pass this
+  session *and* the last. Check Kima's Hebrew primary *and* the 150k-row variants
+  table (`Kima-Variants-20250929.tsv`), not just the places CSV.
 - Scripts are runnable standalone and state their caveats in the docstring.
 - Large data stays out of git; track small curated tables with `git add -f`.
-- Measure before quoting a cost, and ask before any paid run. Everything in these
-  three tasks is free: Wikidata and the NLI IIIF endpoint are both keyless.
+  `data/cost/bibliographic_records.csv` (5 MB) is git-ignored and regenerated.
+- **Measure before quoting a cost; ask before any paid run.** Everything done so
+  far is free — Wikidata and the NLI IIIF endpoint are both keyless. **Friedberg
+  OCR is the first step that is not.**
 
 ## Deferred on purpose — do not start without asking
 
