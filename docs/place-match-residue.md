@@ -153,3 +153,38 @@ Two consequences:
 
 These are few enough to handle by hand, but they should be flagged in any
 geography built from this dataset rather than silently plotted.
+
+---
+
+## 8. 418 records get a WRONG match from exact name alone
+
+The 82.3% figure counts a match as a success whether or not it is the right
+place. Adding only a geographic plausibility box (lat 27–62, lon −11–45) shows
+**418 records (3.9%) whose sole exact match is implausible**:
+
+| BHB `951` | exact match lands on | records | correct Kima place |
+|---|---|--:|---|
+| Frankfort on the Oder | …(Germany : **Bezirk**) 81164 | 229 | **10341** Q4024 |
+| Altona | **Altoona (Kan.)** 85245 | 120 | **82677** Hamburg-Altona, Q1630 |
+| Halle | …(Germany : **Bezirk**) 12450 | 27 | **7281** Halle an der Saale, Q2814 |
+| Breslau | …(**Ecclesiastical principality**) 18843 | 17 | **951** Wrocław, Q1799 |
+| Mezhirov | Mezhirov (Ukr.) — lat/lon absent | 17 | — |
+| Hanover | **Hanover (N.H.)** 7852 | 2 | **979** Hannover, Q1715 |
+| Brunswick | **Brunswick (Me.)** 10090 | 1 | **6796** Braunschweig, Q2773 |
+
+Two failure modes, neither caught by string comparison:
+
+1. **Homograph on another continent.** `אלטונה` matches Altoona, Kansas before
+   Hamburg-Altona; `Hanover` matches New Hampshire; `Brunswick` matches Maine.
+2. **Administrative unit instead of the town.** Kima holds both a *Bezirk* and a
+   city for Frankfurt an der Oder, Halle and Breslau. The district rows often
+   carry no coordinates at all, so they are useless for a map even when "matched".
+
+**All 418 are recoverable** — every one has a correct Kima place under a different
+romanisation (`Breslau`→`Wrocław`, `Hanover`→`Hannover`). Nothing here needs
+donating. But a pipeline that trusts exact name matching will place 120 Altona
+imprints in Kansas, and `profile_places.py` will still report them as matched.
+
+**Implication for the 82.3%:** it measures *string agreement*, not correctness.
+Precision needs the plausibility gate; `make_sample.py` now applies it and marks
+such rows `IMPLAUSIBLE_PLACE_MATCH` rather than emitting a false coordinate.

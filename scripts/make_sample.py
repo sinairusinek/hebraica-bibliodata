@@ -3,6 +3,14 @@
 For the hackathon organisers: shows the fields, the two scripts, and the Kima
 place link, without shipping the whole dataset.
 
+Each row carries `imprint_suspect`: NLI flags 14 pre-1800 records whose imprint
+PLACE or DATE is falsified, and the normalised 951 repeats the fake (Offenbach
+printed as "Amsterdam", Mantua 1676 as "Venice 1587", Belozerka really c. 1830).
+See docs/place-match-residue.md §7. Never plot those rows silently.
+
+Sampling is a STRIDE across the file, not the first n records: BHB is ordered so
+that a head slice is dominated by a few presses.
+
 Usage:  python3 scripts/make_sample.py -n 200 -o data/derived/bhb_sample.tsv
 """
 
@@ -19,7 +27,29 @@ csv.field_size_limit(sys.maxsize)
 ROOT = Path(__file__).resolve().parents[1]
 BHB = ROOT / "data" / "raw" / "bhb_new_le1800.jsonl.gz"
 KIMA = Path.home() / "Documents/GitHub/Kimatch/20250126KimaPlacesCSVx.csv"
+FALSE = ROOT / "data" / "derived" / "false_imprints.tsv"
 LATIN = re.compile(r"[A-Za-z]")
+
+# Kima targets outside a plausible box for a pre-1800 Hebrew press are matching
+# errors, not places: exact name match alone sent Altona -> Altona, KANSAS.
+LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = 27.0, 62.0, -11.0, 45.0
+
+
+def plausible(k):
+    try:
+        la, lo = float(k.get("lat")), float(k.get("lon"))
+    except (TypeError, ValueError):
+        return False
+    return LAT_MIN <= la <= LAT_MAX and LON_MIN <= lo <= LON_MAX
+
+
+def false_imprints():
+    """bhb 001 -> note, for records whose imprint place/date NLI calls forged."""
+    if not FALSE.exists():
+        return {}
+    with open(FALSE, encoding="utf-8") as fh:
+        return {r["bhb_001"]: r["note"]
+                for r in csv.DictReader(fh, delimiter="\t") if r.get("bhb_001")}
 
 
 def base(s):
@@ -39,7 +69,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-n", type=int, default=200)
     ap.add_argument("-o", "--out", default="data/derived/bhb_sample.tsv")
+    ap.add_argument("--head", action="store_true",
+                    help="take the first n records instead of a stride (not "
+                         "representative; BHB is clustered by press)")
     a = ap.parse_args()
+
+    bad = false_imprints()
 
     krom, kheb = defaultdict(list), defaultdict(list)
     for row in csv.DictReader(open(KIMA, encoding="utf-8")):
@@ -48,15 +83,25 @@ def main():
         if row.get("primary_heb_full"):
             kheb[base(row["primary_heb_full"])].append(row)
 
+    all_recs = [json.loads(l) for l in gzip.open(BHB, "rt", encoding="utf-8")]
+    if a.head:
+        picked = all_recs[:a.n]
+    else:
+        step = max(1, len(all_recs) // a.n)
+        picked = all_recs[::step][:a.n]
+
     rows = []
-    for line in gzip.open(BHB, "rt", encoding="utf-8"):
-        rec = json.loads(line)
+    for rec in picked:
         df = rec["marc"]["datafields"]
         n951 = [v.strip() for f in df if f["tag"] == "951"
                 for c, v in f["subfields"] if c == "a" and v.strip()]
         heb = next((v for v in n951 if not LATIN.search(v)), "")
         rom = next((v for v in n951 if LATIN.search(v)), "")
-        k = (krom.get(base(rom)) or kheb.get(base(heb)) or [{}])[0]
+        cands = krom.get(base(rom)) or kheb.get(base(heb)) or []
+        ok = [c for c in cands if plausible(c)]
+        k = ok[0] if ok else {}
+        # a name hit outside the box is a false positive, not a location
+        suspect_place = bool(cands) and not ok
 
         rows.append({
             "bhb_id": rec.get("bhb_id", ""),
@@ -75,9 +120,10 @@ def main():
             "geonames_id": k.get("Geoname_ID", ""),
             "latitude": k.get("lat", ""),
             "longitude": k.get("lon", ""),
+            "imprint_suspect": ("FALSE_IMPRINT: " + bad[rec["marc"]["controlfields"]["001"]][:120])
+                               if rec["marc"]["controlfields"].get("001") in bad
+                               else ("IMPLAUSIBLE_PLACE_MATCH" if suspect_place else ""),
         })
-        if len(rows) >= a.n:
-            break
 
     out = ROOT / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -86,7 +132,12 @@ def main():
         w.writeheader()
         w.writerows(rows)
     linked = sum(1 for r in rows if r["wikidata_id"])
+    flagged = sum(1 for r in rows if r["imprint_suspect"])
     print(f"wrote {len(rows)} rows -> {out}  ({linked} with a Wikidata QID)")
+    print(f"imprint_suspect flagged: {flagged}")
+    for r in rows:
+        if r["imprint_suspect"]:
+            print(f"  {r['bhb_id']}  {r['place_normalised_rom']:22} {r['imprint_suspect'][:70]}")
 
 
 if __name__ == "__main__":
