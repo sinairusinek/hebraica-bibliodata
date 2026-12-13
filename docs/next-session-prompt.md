@@ -24,6 +24,9 @@ Place coverage is now **99.7% (10,743/10,773)** — the documented ceiling — a
 **no row falls outside the plausibility box** (was 418 records).
 `data/curated/place_corrections.tsv` holds **22 verified rows**.
 
+`data/donations/` holds the Kima donation candidates — **generated, filtered and
+documented, but not yet handed over**. That hand-off is Task 2.
+
 The converter's UNIQUE and FK constraints are asserted on every run and all pass.
 Re-run the whole chain with:
 
@@ -90,7 +93,72 @@ Three things to settle before touching them:
 
 ---
 
-## Task 2 — Decide the contribution shape with the maintainers
+## Task 2 — Package and hand over the Kima donation
+
+Everything to be given back to Kima already sits in `data/donations/` (read its
+[README](../data/donations/README.md) first — it records what each file is and,
+more importantly, what was **withdrawn** and why). **Nothing has been sent.** The
+Kima API is read-only, so hand-off is manual, per `skills/kimatch/SKILL.md`
+Stage 2. This task is the curation pass and the packaging — not new matching.
+
+Set expectations before starting: the original hypothesis, that BHB's
+German/Yiddish exonyms were missing from Kima, is **false**. Not one place in the
+dataset is absent. The donation is therefore modest, and most of its value is in
+the **corrections**, not the additions.
+
+### What there is to give
+
+| file / finding | rows | kind | state |
+|---|--:|---|---|
+| `variant_candidates.tsv` | 117 | new press spellings for places Kima has | 97 clean / 20 flagged |
+| `coordinate_candidates.tsv` | 1 | fills a wholly empty Kima row (Mezhirov 88897) | drafted, needs confirming |
+| Lübeck GeoNames id | 1 | **correction** — Kima holds a wrong id | found, not written up |
+| `ambiguous_targets.tsv` | 21 | not a donation; city-vs-ghetto notes for Kima | informational |
+| `new_place_candidates.tsv` | 2 | **both withdrawn** — do not resurrect | closed |
+
+Two things are corrections to Kima's own data rather than contributions from the
+corpus, and they are the most useful part of the package:
+
+- **Mezhirov, Kima 88897** — `WikiData_Id`, `Geoname_ID`, `lat` and `lon` are all
+  NULL. `Q4288782` (Mezhyriv, Vinnytsia Oblast) supplies a QID and coordinates
+  but has **no `P1566`**, so only the QID and coordinates can be donated, never a
+  GeoNames id. Kima's own romanisation also carries the typo `Ukriane`; mention
+  it, don't silently fix it.
+- **Lübeck** — Kima's GeoNames id `2159409` is **Lubeck, Australia**. The QID is
+  correct; only the GeoNames id is wrong. This is the clearest single error the
+  project found in Kima and belongs in the hand-off explicitly. (It is also why
+  `convert_to_cost.py` must not load that id — see Task 3.)
+
+### Steps
+
+1. **Curate the 117 variants with the user.** A clean `review` flag means "no
+   automated red flag", **not** "verified" — and the donations README lists five
+   known-bad rows that survived all four filters (`קלעא` → Kella, `לייריאה` →
+   Liria, the abbreviation `קק"ק`, and two multi-place strings). Those five are a
+   floor on the error rate, not the whole of it. Walk the queue with the user;
+   **a wrong variant donated to a gazetteer is worse than none**, because Kima
+   feeds Wikidata downstream.
+2. **Confirm Mezhirov and write up Lübeck** as a corrections file —
+   `data/donations/corrections_to_kima.tsv`, same shape as the other donation
+   tables: Kima id, field, current value, proposed value, evidence, confidence.
+   Verify the Kima id and the QID programmatically before writing either row
+   (trap 2 below; a draft Grodno row once pointed at an island in Japan).
+3. **Decide the hand-off shape with the user, then ask Kima.** A TSV bundle plus
+   a covering note is the default. Whether Kima wants variants as a spreadsheet,
+   per-place, or in some form of their own is **their** call — ask before
+   formatting for them. Kima is at <https://geo-kima.org>; the project has no
+   contact address recorded, so **the user makes the approach** — do not mail
+   anyone on their behalf.
+4. **Record what was sent, when, and to whom** in `data/donations/README.md`, so
+   a later session cannot re-donate the same rows. The README's current headline
+   ("NOT yet donated") must be updated the moment anything goes out.
+
+Leave `new_place_candidates.tsv` closed. Both rows were withdrawn on evidence
+(Wekelsdorf is a BHB truncation of a dual Prague imprint; Belozerka is a
+self-declared forged imprint, and not pre-1800 either). Re-proposing them would
+repeat work already done and put bad data in front of Kima.
+
+## Task 3 — Decide the contribution shape with the maintainers
 
 The schema is settled and the converter runs; only the **delivery** is open.
 `ULB-Darmstadt/cost-biblio-ds` is public.
@@ -117,7 +185,7 @@ maintainers**, not ours to decide unilaterally:
 
 ---
 
-## Task 3 — Smaller, well-defined items
+## Task 4 — Smaller, well-defined items
 
 - **Authors.** `authority_authors` / `author_mappings` are unpopulated. BHB
   `100 $a` would feed them; the converter has no author pass at all. Same
@@ -129,11 +197,8 @@ maintainers**, not ours to decide unilaterally:
   apply that as a rule** — Naples/Napoli are consecutive ids, so the range is not
   a reliable tell.
 - **Do not load Kima's GeoNames id for Lübeck** (`2159409` = Lubeck,
-  **Australia**). The QID is correct; only the GeoNames id is wrong.
-- **Mezhirov** is the one real donation candidate
-  (`data/donations/coordinate_candidates.tsv`): Kima 88897 has NULL QID,
-  GeoNames, lat *and* lon; `Q4288782` supplies coordinates but no `P1566`.
-  Hand-off to Kima is **manual** — the API is read-only.
+  **Australia**). The QID is correct; only the GeoNames id is wrong. The same
+  error is a correction owed back to Kima — see Task 2.
 - **Three places have no `country_qid`** (contested: Crimea). Left empty on
   purpose rather than coin-flipped.
 - **Decide "Central Europe."** Still open, still a question for the group, not a
