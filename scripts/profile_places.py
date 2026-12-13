@@ -93,12 +93,20 @@ def corrections():
     396 records are affected: Altona -> Altoona KANSAS, Breslau -> an
     ecclesiastical principality with US coordinates, Frankfurt/Halle -> a Bezirk
     with no coordinates at all. See docs/place-match-residue.md §8.
+
+    Keyed on the romanised form OR the Hebrew one: some BHB pairs carry no
+    romanised value at all (קושטא, matched to Key West by the Hebrew fold), so a
+    rom-only key could not reach them.
     """
     if not CORR.exists():
         return {}
+    fix = {}
     with open(CORR, encoding="utf-8") as fh:
-        return {r["bhb_place_rom"]: r["correct_kima_id"]
-                for r in csv.DictReader(fh, delimiter="\t")}
+        for r in csv.DictReader(fh, delimiter="\t"):
+            for k in (r["bhb_place_rom"], r.get("bhb_place_heb", "")):
+                if k.strip():
+                    fix[k.strip()] = r["correct_kima_id"]
+    return fix
 
 
 def kima_index(path):
@@ -134,8 +142,9 @@ def main():
     rows, hit, qid, recs_hit, recs = [], 0, 0, 0, 0
     for (h, l), ct in pairs.most_common():
         recs += ct
-        if l in fix and fix[l] in by_id:
-            m, how = [by_id[fix[l]]], "corrected"
+        key = l if l in fix else (h if h in fix else None)
+        if key and fix[key] in by_id:
+            m, how = [by_id[fix[key]]], "corrected"
         else:
             m = krom.get(base(l)) or kheb.get(base(h))
             how = "exact" if m else ""

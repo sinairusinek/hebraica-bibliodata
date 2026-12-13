@@ -1,0 +1,198 @@
+bhb_place_rom	bhb_place_heb	n_records	kima_id	kima_rom	wikidata	qid_valid	geonames_ours	geonames_wikidata	verdict	coord_km	flags
+Venice	ונציה	1559	949	Venice (Italy)	Q641	1	3164603	6542284	disagree_same_place	0.0	
+Amsterdam	אמשטרדם	1365	550	Amsterdam (Netherlands)	Q727	1	2759794	2759794	agree	1.0	
+Prague	פרג	594	638	Prague (Czech Republic)	Q1085	1	3067696	3067696	agree	0.0	
+Mantua	מנטובה	518	1627	Mantua (Italy)	Q6247	1	3174051	6541855	disagree_same_place	0.0	
+Istanbul	קושטא	470	533	Istanbul (Turkey)	Q406	1	745044	745044;745042	corroborated_of_several	0.0	
+Zholkva	זולקוה	432	1703	Z︠H︡ovkva (Ukraine)	Q864836	1	687093	687093	agree	0.0	
+Fuerth	פירט	406	124	Porat (Israel)	Q2776285	1	293908	293908	agree	0.0	
+Livorno	ליוורנו	387	132	Livorno (Italy)	Q6761	1	3174659	6540122	disagree_same_place	0.0	
+Thessaloniki	שלוניקי	357	103	Thessalonikē (Greece)	Q17151	1	734077	734077	agree	0.0	
+Berlin	ברלין	303	578	Berlin (Germany)	Q64	1	2950159	2950159;2950157;6547383;6547539	corroborated_of_several	0.0	
+Cracow	קרקוב	286	489	Krakow (Poland)	Q31487	1	3094802	6690154;3094802	corroborated_of_several	0.0	
+Frankfort on the Main	פרנקפורט דמין	230	422	Frankfurt am Main (Germany)	Q1794	1	2925533	2925533;6553153;3220968	corroborated_of_several	0.0	
+Frankfort on the Oder	פרנקפורט דאודר	229	10341	Frankfurt an der Oder (Germany)	Q4024	1		2925535	derived	0.0	
+Lublin	לובלין	165	174	Lublin (Poland)	Q37333	1	765876	765876;7530970;7532869	corroborated_of_several	0.0	
+Wilhermsdorf	וילהרמסדורף	158	19513	Wilhermsdorf (Germany)	Q541454	1	2808649	6558659	disagree_same_place	0.0	
+Lvov	לבוב	141	166	Lʹviv (Ukraine)	Q36036	1	702550	702550	agree	0.1	
+Basel	בזל	126	521	Basel (Switzerland)	Q78	1	2661604	7285161	disagree_same_place	0.3	
+Altona	אלטונה	120	82677	Hamburg-Altona (Hamburg, Germany)	Q1630	1		2911296	derived	0.0	
+Vienna	וינה	116	945	Vienna (Austria)	Q1741	1	2761369	2761369	agree	0.0	
+London	לונדון	110	688	London (England)	Q84	1	2643743	2643743	agree	0.0	
+Hamburg	המבורג	86	994	Hamburg (Germany)	Q1055	1	2911298	2911297;2911298;7602585	corroborated_of_several	0.0	
+Shklov	שקלוב	85	262	Shkloŭ (Belarus)	Q730175	1	622034	622034	agree	0.0	
+Brno	ברנו	72	7728	Brno (Czech Republic)	Q14960	1	3078610	3078610	agree	0.0	
+Korets	קורץ	68	675	Koret︠s︡ʹ (Ukraine)	Q997398	1	704968	704968	agree	0.0	
+Izmir	אזמיר	65	707	İzmir (Turkey)	Q35997	1	311046	311046	agree	0.0	
+Hanau	הנאו	63	319	Hanau (Germany)	Q3802	1	2911007	2911007;6557738	corroborated_of_several	0.3	
+Nowy Dwor Mazowiecki	נובי דבור	63	42	Nowy Dwór Mazowiecki (Poland)	Q690039	1	7532456	763556	disagree_same_place	2.2	
+Grodno	גרודנו	55	882	Hrodna (Belarus)	Q181376	1	627904	627904;828847	corroborated_of_several	0.0	
+Paris	פריס	55	419	Paris (France)	Q90	1	2988507	2968815;2988507	corroborated_of_several	0.0	
+Metz	מץ	49	672	Metz (France)	Q22690	1		2994160	derived	0.0	
+Italy	איטליה	48	6258	Italy	Q38	1		3175395	derived	0.0	
+Leiden	לידן	45	134	Leiden (Netherlands)	Q43631	1	2751773	2751772;2751773	corroborated_of_several	0.0	
+Pisa	פיזה	43	251	Pisa (Italy)	Q13375	1	3170647	6542122	disagree_same_place	0.0	
+Homburg	הומבורג	40	329	Homburg (Saarland, Germany)	Q22635714	1	2660308	2660308	agree	0.0	
+Cremona	קרמונה	38	364	Cremona (Italy)	Q6231	1	3177838	6541851	disagree_same_place	0.0	
+Karlsruhe	קרלסרוה	38	486	Karlsruhe (Germany)	Q1040	1	2892794	2892794	agree	0.0	
+Pesaro	פזרו	38	1686	Pesaro (Italy)	Q13134	1	3171173	6542003	disagree_same_place	0.0	
+Jessnitz	יסניץ	37	24722	Jessnitz (Germany)	Q701018	1	2894948	2894948	agree	0.0	
+Sabbioneta	סביונטה	37	8446	Sabbioneta (Italy)	Q43014	1		6543229	derived	0.0	
+Ferrara	פררה	36	423	Ferrara (Italy)	Q13362	1	6299592	6542120	disagree_same_place	0.5	
+Riva	ריוה דטרנטו	35	7692	Riva (Italy)	Q194136	1	8949148	6541810	disagree_same_place	0.0	
+Rome	רומא	35	440	Rome (Italy)	Q220	1	3169070	3169070	agree	0.0	
+Leipzig	ליפציג	33	579	Leipzig (Germany)	Q2079	1	2879139	2879137;2879139	corroborated_of_several	0.1	
+Florence	פירנצה	30	411	Florence (Italy)	Q2044	1	3176959	6542285	disagree_same_place	0.0	
+Germany	גרמניה	29	9524	Germany (West)	Q713750	1	2921044	11612754	disagree_same_place	0.0	
+Halle	הלה	27	7281	Halle an der Saale (Germany)	Q2814	1		2911516	derived	0.0	
+Naples	נפולי	26	673	Naples (Italy)	Q2634	1	3172394	3172395	disagree_same_place	0.0	
+Verona	ורונה	25	950	Verona (Italy)	Q2028	1	3164527	6541865	disagree_same_place	0.1	
+Soncino	שונצינו	24	1739	Soncino (Italy)	Q42936	1	3166399	6537223	disagree_same_place	0.0	
+Koenigsberg	קניגסברג	23	405	Kaliningrad (Russia)	Q1829	1	554234	554234	agree	0.0	
+Antwerp	אנטורפן	22	643	Antwerp (Belgium)	Q12892	1	2803138	2803139	disagree_same_place	0.0	
+Oxford	אוקספורד	22	7996	Oxford (England)	Q34217	1		2640729	derived	0.0	
+Polonnoye	פולנאה	22	1721	Polonne (Ukraine)	Q997351	1	696660	696660	agree	0.0	
+Dubno	דובנו	21	895	Dubno (Ukraine)	Q932184	1	709540	709540	agree	2.7	
+Ostrog	אוסטרה	21	633	Ostroh (Ukraine)	Q140671	1	698232	698232	agree	0.0	
+Wittenberg	ויטנברג	20	7310	Wittenberg (Saxony-Anhalt, Germany)	Q6837	1		6548975;7303020	ambiguous_wikidata	0.0	
+Slavuta	סלויטה	19	846	Slavuta (Ukraine)	Q856018	1	693581	693581	agree	0.0	
+Torino	טורינו	19	779	Turin (Italy)	Q495	1	3165524	3165525	disagree_same_place	0.0	
+Altdorf	אלטדורף	18	6499	Altdorf (Nürnberger Land, Germany)	Q435295	1		2958024;6558981	ambiguous_wikidata	0.0	
+Breslau	ברסלאו	17	951	Wrocław (Poland)	Q1799	1	3081368	7531292;3081368	corroborated_of_several	0.0	
+Mezhirov	מזירוב	17	88897	Mezhirov (Ukriane)	NULL	0			no_qid		
+Padua	פדובה	17	83	Padua (Italy)	Q617	1	3171728	6542281	disagree_same_place	0.4	
+Warsaw	ורשה	17	953	Warsaw (Poland)	Q270	1	756135	756135	agree	0.0	
+Dessau	דסאו	16	973	Dessau (Germany)	Q487070	1	2937959	2937959	agree	0.0	
+Nuernberg	נירנברג	15	10	Nuremberg (Germany)	Q2090	1	2861650	6556832	disagree_same_place	0.0	
+Oleksinets Novy	אולקסניץ	14	26660	Novyy Oleksinets (Ukraine)		0	698884		no_qid		
+Utrecht	אוטרכט	14	742	Utrecht (Netherlands)	Q803	1	2745912	2745911	disagree_same_place	0.0	
+Bologna	בולוניה	13	514	Bologna (Italy)	Q1891	1	3181928	6541998	disagree_same_place	0.0	
+Vilnius	וילנה	13	943	Vilnius (Lithuania)	Q216	1	593116	593116	agree	0.0	
+Isny	איזני	12	1000	Isny im Allgau (Germany)	Q513446	1	2895638	6558188	disagree_same_place	0.0	
+Augsburg	אוגסבורג	11	6127	Augsburg (Germany)	Q2749	1		6557107	derived	0.3	
+Chieri	קירי	11	363	Chieri (Italy)	Q9269	1	3178818	6539800	disagree_same_place	0.0	
+Geneva	ז'נוה	11	955	Geneva (Switzerland)	Q71	1	2660646	7285902	disagree_same_place	0.0	
+Uppsala	אופסלה	11	6296	Uppsala (Sweden)	Q25286	1	2666199	2666199	agree	0.0	
+Minkovtsy	מינקוביץ	10	22387	Mynʹkivt︠s︡i (Dunai︠e︡vet︠s︡ʹkyĭ raĭon, Ukraine)	Q2089710	1			absent_in_wikidata	0.0	
+Fano	פנו	9	9794	Fano (Italy)	Q13142	1		6541050	derived	0.5	
+Hague, The	הג	9	978	Hague (Netherlands)	Q36600	1	2747373	2747372;2747373	corroborated_of_several	0.0	
+Roedelheim	רדלהים	9	1729	Rödelheim (Germany)	Q314187	1	2846092	2846092	agree	0.0	
+	ונציה	8	949	Venice (Italy)	Q641	1	3164603	6542284	disagree_same_place	0.0	
+Guadalajara	ואדי אלחגארה	8	7490	Guadalajara (Spain)	Q11953	1	6357912	6357912	agree	0.0	
+Helmstedt	הלמשטט	8	6830	Helmstedt (Germany)	Q486562	1	2906676	6557378	disagree_same_place	0.0	
+Neuwied	נויביד	8	12985	Neuwied (Germany)	Q3967	1	2863840	6557317	disagree_same_place	0.0	
+Rimini	רימיני	8	449	Rimini (Italy)	Q13369	1	6541863	6541863	agree	0.0	
+Spain	ספרד	8	6471	Spain	Q29	1		2510769	derived	0.0	
+Trieste	טריסטה	8	763	Trieste (Italy)	Q546	1	3165185	3165186	disagree_same_place	0.0	
+Turka	טורקה	8	1746	Turka (Lʹvivsʹka oblastʹ, Ukraine)	Q932234	1	690960	690960	agree	0.0	kima_admin_unit
+Copenhagen	קופנהגן	7	390	Copenhagen (Denmark)	Q1748	1	2618425	2618425	agree	0.0	
+Franeker	פרנקר	7	372	Franeker (Netherlands)	Q41974	1	2755845	2755845	agree	0.0	
+Brescia	ברשה	6	7635	Brescia (Italy)	Q6221	1	3181554	6542113	disagree_same_place	0.0	
+Cologne	קלן	6	437	Cologne (Germany)	Q365	1	2886242	2886242;6553049;3247451	corroborated_of_several	0.0	
+Lisbon	ליסבון	6	136	Lisbon (Portugal)	Q597	1	2267057	2267057	agree	0.0	
+Strasbourg	סטרזבור	6	1742	Strasbourg (France)	Q6602	1	2973783	2973783	agree	1.3	
+Thiengen	טינגן	6	76200	Waldshut-Tiengen (Germany)	Q505433	1		6558152	derived	0.0	
+Koethen	קיטן	5	384	Kutno (Poland)	Q202160	1	3094170	3094170	agree	0.0	
+Safed	צפת	5	377	Tsefat (Israel)	Q188336	1	293100	293100	agree	0.0	
+Tessaloniki	שלוניקי	5	103	Thessalonikē (Greece)	Q17151	1	734077	734077	agree	0.0	
+	זולקוה	4	1703	Z︠H︡ovkva (Ukraine)	Q864836	1	687093	687093	agree	0.0	
+	שלוניקי	4	103	Thessalonikē (Greece)	Q17151	1	734077	734077	agree	0.0	
+Adrianople	אדריאנופולי	4	86585	Dronfield (England)	Q2499345	1		2650967;7294862	ambiguous_wikidata	0.0	
+Barco	ברקו	4	26730	Barco (Italy)		0	8011175		no_qid		
+Chufut Kale	קלה	4	18962	Chufut-Kale (Ukraine)	Q1017178	1			absent_in_wikidata	0.0	
+Freiburg im Breisgau	פריבורג	4	685	Freiburg im Breisgau (Germany)	Q2833	1	2925177	2925177	agree	0.0	
+Goettingen	גטינגן	4	936	Göttingen (Germany)	Q3033	1	2918632	6557373;2918632	corroborated_of_several	0.0	
+Hijar	איחר	4	10126	Híjar (Teruel, Spain)	Q1228427	1		6361533	derived	0.0	
+Jena	ינה	4	851	Jena (Germany)	Q3150	1	2895044	2895042;6549748	ambiguous_wikidata	0.0	ours_unlisted_by_wikidata
+Liria	ליריה	4	12878	Liria (Spain)	Q23067	1	371372	6362012	disagree_same_place	0.0	
+Luneville	לינויל	4	16809	Lunéville (France)	Q208794	1	2997110	2997110	agree	0.0	
+Prostejov	פרוסניץ	4	417	Prostějov (Czech Republic)	Q470445	1	3067421	3067421	agree	0.0	
+	לונדון	3	688	London (England)	Q84	1	2643743	2643743	agree	0.0	
+Amsterdam		3	550	Amsterdam (Netherlands)	Q727	1	2759794	2759794	agree	1.0	
+Cairo	קהיר	3	665	Cairo (Egypt)	Q85	1	360630	360630	agree	0.0	
+Frankfort on the main	פרנקפורט דמין	3	422	Frankfurt am Main (Germany)	Q1794	1	2925533	2925533;6553153;3220968	corroborated_of_several	0.0	
+Giessen	גיסן	3	8402	Giessen (Hesse, Germany)	Q3874	1		2920512;6559130	ambiguous_wikidata	0.0	
+Haguenau	הגנו	3	14881	Haguenau (France)	Q22730	1	3014078	3014078	agree	0.0	
+Heidelberg	הידלברג	3	10485	Heidelberg (Germany)	Q2966	1	2907911	2907911	agree	1.2	
+Izmir	קושטא	3	533	Istanbul (Turkey)	Q406	1	745044	745044;745042	corroborated_of_several	0.0	
+Poland	פולין	3	7313	Poland	Q36	1		798544	derived	0.0	
+Tuebingen	טיבינגן	3	7970	Tübingen (Germany)	Q3806	1	2820860	6559169	disagree_same_place	0.0	
+Wegrow	ונגרוב	3	948	Węgrów (Poland)	Q953156	1	756046	756046	agree	0.1	
+	ליוורנו	2	132	Livorno (Italy)	Q6761	1	3174659	6540122	disagree_same_place	0.0	
+	אמשטרדם	2	550	Amsterdam (Netherlands)	Q727	1	2759794	2759794	agree	1.0	
+	פרג	2	77812	Perg (Austria : Politischer Bezirk)	Q660530	1		2769104	derived	0.0	kima_admin_unit
+	קושטא	2	533	Istanbul (Turkey)	Q406	1	745044	745044;745042	corroborated_of_several	0.0	
+	לובלין	2	174	Lublin (Poland)	Q37333	1	765876	765876;7530970;7532869	corroborated_of_several	0.0	
+	קרקוב	2	489	Krakow (Poland)	Q31487	1	3094802	6690154;3094802	corroborated_of_several	0.0	
+	וילהרמסדורף	2	19513	Wilhermsdorf (Germany)	Q541454	1	2808649	6558659	disagree_same_place	0.0	
+Avignon	אויניון	2	8270	Avignon (France)	Q6397	1	3035681	3035681	agree	0.0	
+Cambridge	קימבריג'	2	438	Cambridge (England)	Q350	1	2653941	2653941	agree	0.0	
+Constance	קונסטנץ	2	1675	Konstanz (Germany)	Q3834	1	2885679	6559164	disagree_same_place	0.3	
+Fez	פס	2	75700	Fès (Morocco)	Q80985	1		2548885	derived	0.0	
+Gotha	גותה	2	6844	Gotha (Germany)	Q6986	1		6550987	derived	1.2	
+Hanover	הנובר	2	979	Hannover (Germany)	Q1715	1	2910831	6559065	disagree_same_place	0.0	
+Heddernheim	הדרנהים	2	324	Heddernheim (Frankfurt am Main, Germany)	Q314062	1	2908403	2908403	agree	0.0	
+Konskowola	קונסקה וולה	2	175	Końskowola (Poland)	Q1959	1	768217	768217	agree	0.9	
+Lodeve	לודווה	2	10207	Lodève (France)	Q198650	1	2997936	2997936	agree	0.0	
+Lyon	ליון	2	10071	Lyon (France)	Q456	1	2996944	2996944	agree	1.1	
+Modena	מודנה	2	153	Modena (Italy)	Q279	1	6541461	6541461	agree	0.0	
+Paris		2	419	Paris (France)	Q90	1	2988507	2968815;2988507	corroborated_of_several	0.0	
+Piove di Sacco	פייבה די סקו	2	18396	Piove di Sacco (Italy)	Q34317	1	3170657	6539928	disagree_same_place	0.0	
+Sulechow	זוליכאו	2	15566	Sulechów (Zielona Góra, Poland)	Q457865	1		3084241	derived	0.0	
+Thannhausen	טנהאוזן	2	19993	Thannhausen (Germany)		0			no_qid		
+Venice		2	949	Venice (Italy)	Q641	1	3164603	6542284	disagree_same_place	0.0	
+	שונצינו	1	1739	Soncino (Italy)	Q42936	1	3166399	6537223	disagree_same_place	0.0	
+	הנאו	1	319	Hanau (Germany)	Q3802	1	2911007	2911007;6557738	corroborated_of_several	0.3	
+	בזל	1	521	Basel (Switzerland)	Q78	1	2661604	7285161	disagree_same_place	0.3	
+	פריס	1	419	Paris (France)	Q90	1	2988507	2968815;2988507	corroborated_of_several	0.0	
+	מנטובה	1	1627	Mantua (Italy)	Q6247	1	3174051	6541855	disagree_same_place	0.0	
+	נפולי	1	673	Naples (Italy)	Q2634	1	3172394	3172395	disagree_same_place	0.0	
+Alcala de Henares	אלקלה דה אנרס	1	7553	Alcalá de Henares (Spain)	Q46940	1	3130616	6359231	disagree_same_place	0.0	
+Bamberg	במברג	1	141	Bamberg (Germany)	Q3936	1	2952984	2952984;6556725	corroborated_of_several	0.0	
+Belozerka	ביאלוזרקה	1	349	Białozórka (Ukraine)	Q4082469	1	712506	712506	agree	1.2	
+Bistrovits	ביסטרוביץ	1	26523	Bistrowitz (Poland)		0			no_qid		
+Bremen	ברמן	1	580	Bremen (Germany)	Q24879	1	2944388	2944388	agree	0.0	
+Brunswick	בראונשויג	1	6796	Braunschweig (Germany)	Q2773	1		3221011	derived	0.0	
+Cleves	קליוה	1	72554	Kleve (North Rhine-Westphalia, Germany)	Q6842	1		2887835;6557494	ambiguous_wikidata	0.0	
+Damascus	דמשק	1	939	Damascus (Syria)	Q3766	1	170654	170654	agree	0.0	
+Dresden	דרזדן	1	627	Dresden (Germany)	Q1731	1	2935022	2935020;2935022	corroborated_of_several	0.2	
+Edinburgh	אדינבורג	1	748	Edinburgh (Scotland)	Q23436	1	2650225	2650225	agree	0.0	
+Faro	פרו (עיר)	1	14606	Faro (Portugal)	Q159457	1		8010516	derived	0.0	
+Genoa	גנואה	1	877	Genoa (Italy)	Q16183	1	3176219	3176217	disagree_same_place	0.0	
+Germany	גרמניה,	1	9524	Germany (West)	Q713750	1	2921044	11612754	disagree_same_place	0.0	
+Greifswald	גריפסולד	1	10899	Greifswald (Germany)	Q4098	1	2917788	6551180	disagree_same_place	0.0	
+Groningen	גרונינגן	1	805	Groningen (Netherlands)	Q749	1	2755251	2755251	agree	0.0	
+Hague	הג	1	978	Hague (Netherlands)	Q36600	1	2747373	2747372;2747373	corroborated_of_several	0.0	
+Harderwijk	הרדרויק	1	9729	Harderwijk (Netherlands)	Q58931	1	2754848	2754846	disagree_same_place	0.0	
+Honburg	הומבורג	1	329	Homburg (Saarland, Germany)	Q22635714	1	2660308	2660308	agree	0.0	
+Ichenhausen	איכנהאוזן	1	337	Ichenhausen (Germany)	Q503202	1	2896776	6558411	disagree_same_place	0.0	
+Italy	מנטובה	1	6258	Italy	Q38	1		3175395	derived	0.0	
+Kassel	קסל	1	8873	Kassel (Germany)	Q2865	1	2892518	3220995;2892518	corroborated_of_several	0.0	
+Kiel	קיל	1	7509	Kiel (Germany)	Q1707	1		2891122;6559052	ambiguous_wikidata	0.0	
+Kopyl	קופיל	1	6069	Cappel (Lower Saxony, Germany)	Q31928448	1		2940322	derived	0.0	
+Laszczow	לשצ'וב	1	1681	Laszczow (Poland)	Q2167485	1	766692	766692	agree	0.5	
+Louvain	לובן	1	176	Louvain (Belgium)	Q118958	1	3093040	2792483	disagree_same_place	0.0	
+Lublin		1	174	Lublin (Poland)	Q37333	1	765876	765876;7530970;7532869	corroborated_of_several	0.0	
+Luebeck	ליבק	1	10340	Lübeck (Germany)	Q2843	1	2159409	2875601;7602559;3249071	ambiguous_wikidata	0.0	ours_unlisted_by_wikidata
+Mantoua	מנטובה	1	1627	Mantua (Italy)	Q6247	1	3174051	6541855	disagree_same_place	0.0	
+Nantova	מנטובה	1	1627	Mantua (Italy)	Q6247	1	3174051	6541855	disagree_same_place	0.0	
+Olesnica	אלס	1	1928	Als Island (Denmark)	Q165383	1	2624789	2624789	agree	0.0	
+Ortona	אורטונה	1	8449	Ortona (Italy)	Q51256	1		6539830	derived	0.0	
+Podberezce	פודברזיץ	1	26648	Berezce (Wolyn, Poland)		0			no_qid		
+Prusice (Silesia, Pol.)	פראוסניץ, שלזיה	1	81197	Prusice (Poland)	Q644079	1		3088060	derived	0.0	
+Reggio	רג'יו	1	495	Reggio Emilia (Italy)	Q13360	1	3169522	6542002	disagree_same_place	0.0	
+Reggio Di Calabria	רג'יו די קלבריאה	1	9574	Reggio di Calabria (Italy)	Q8471	1	6542287	6542287	agree	0.0	
+Riva	סביונטה	1	7692	Riva (Italy)	Q194136	1	8949148	6541810	disagree_same_place	0.0	
+Rostock	רוסטוק	1	446	Rostock (Germany)	Q2861	1	2844588	2844587	disagree_same_place	0.0	
+Steyr	שטיר	1	8268	Steyr (Austria)	Q260320	1		2764347	derived	0.0	
+Stuttgart	שטוטגרט	1	305	Stuttgart (Germany)	Q1022	1	2825297	6690189	disagree_same_place	0.0	
+Trino	טרינו	1	1745	Trino (Italy)	Q25213	1	3165165	6538120	disagree_same_place	0.0	
+Tunis	תוניס	1	7979	Tunis (Tunisia)	Q3572	1	2464470	2464470	agree	0.0	
+Vnice	ונציה	1	949	Venice (Italy)	Q641	1	3164603	6542284	disagree_same_place	0.0	
+Wekelsdorf	וקלסדורף	1	18073	Kalsdorf (Austria)	Q700550	1	2774895	7872336	disagree_same_place	0.0	
+Wilhermsdorf		1	19513	Wilhermsdorf (Germany)	Q541454	1	2808649	6558659	disagree_same_place	0.0	
+Wilmersdorf	וילהרמסדורף	1	12272	Wilmersdorf (Berlin, Germany)		0			no_qid		
+Worms	וורמס	1	7776	Worms (Germany)	Q3852	1		3247467;6554822	ambiguous_wikidata	0.3	
+Zamora	סמורה	1	7505	Zamora (Spain)	Q15696	1		6362695	derived	0.0	
+Zolochiv	זולקוה	1	1701	Zolochiv (Lʹvivsʹka oblastʹ, Ukraine)	Q623594	1	686896	686896	agree	0.0	kima_admin_unit
+Zurich	ציריך	1	434	Zurich (Switzerland)	Q72	1	2657896	7287650	disagree_same_place	0.0	
