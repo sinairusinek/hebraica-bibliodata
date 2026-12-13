@@ -21,8 +21,18 @@ Target to integrate into: [cost-biblio-ds](https://github.com/ULB-Darmstadt/cost
   10,773 records), **not** `260 $a` (transcribed, bracketed, press spellings).
 - That makes the problem **208 distinct place pairs**, not 10,774 records.
 - Exact-name probe vs Kima: 163/208 matched, 155 with a QID, **82.3% of records**.
-  The 45 misses are mostly German variants (Fuerth, Koenigsberg, Dyhernfurth).
-- Reproduce: `python3 scripts/profile_places.py -o data/derived/places_probe.tsv`
+- `--fold` (diacritics + Hebrew matres lectionis) takes that to **94.3%**, and the
+  **real ceiling is 99.7%**: all 11 residual misses are already in Kima with QIDs.
+  82.3% is a floor set by byte equality, NOT by Kima's coverage. Don't re-derive
+  this — see [docs/place-match-residue.md](docs/place-match-residue.md).
+- 12.8% of Kima places (6,146) carry diacritics in `primary_rom_full` (ALA-LC).
+  Any exact match against Kima romanisations must fold them.
+- 208 distinct places is **197** after folding NLI normalisation variants.
+  `Italy` (48) and `Germany` (29) are countries, not towns.
+- **Ladino is the third language** (292 records): largest press Venice 97, then
+  Istanbul 58, Salonica 50. Don't describe the corpus as "Hebrew and Yiddish".
+- Reproduce: `python3 scripts/profile_places.py [--fold] -o data/derived/places_probe.tsv`
+  and `python3 scripts/profile_languages.py -o data/derived/languages.tsv`
 
 ## Traps
 
