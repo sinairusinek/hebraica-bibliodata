@@ -27,6 +27,11 @@ Place coverage is now **99.7% (10,743/10,773)** — the documented ceiling — a
 `data/donations/` holds the Kima donation candidates — **generated, filtered and
 documented, but not yet handed over**. That hand-off is Task 2.
 
+The **hackathon data sample was sent to Joëlle Weis on 13 Dec 2026**, before its 15
+Dec deadline, with the four questions for the organisers
+([notes/email_sent_hackathon_data.md](../notes/email_sent_hackathon_data.md)). Two of
+those answers shape Task 3.
+
 The converter's UNIQUE and FK constraints are asserted on every run and all pass.
 Re-run the whole chain with:
 
@@ -44,6 +49,11 @@ previous session regenerated it without `--fold` and had to restore it.
 ---
 
 ## Task 1 — Cluster printers into authorities (the big one)
+
+**Now promised to the organisers.** The 13 Dec email closes: "In the time before the
+Hackathon I hope to do some clustering and resolution work on the
+printers/publishers." That makes this the one task with an external expectation
+attached, though no date was given.
 
 `data/derived/imprints.tsv` has **8,860 named printers in 2,976 distinct
 strings**. Those strings are **catalogue forms, not entities**, and the count is
@@ -178,8 +188,11 @@ are Git LFS pointers** (121 MB and 390 MB) — not fetchable by a plain raw requ
 so their real curated file cannot be inspected. The column names in
 `convert_to_cost.py` were taken from what `05_generate_load_files.py` *reads*.
 
-Two questions genuinely need them, and both are **the user's call to put to the
-maintainers**, not ours to decide unilaterally:
+**Both questions were put to them on 13 Dec 2026** — see
+[notes/email_sent_hackathon_data.md](../notes/email_sent_hackathon_data.md), sent to
+Joëlle Weis, cc Péter Király. **Do not re-ask; wait for the answers**, and do not
+pick either answer unilaterally in the meantime — the converter's defaults are fine
+until they reply. If a reply has arrived, apply it and note it here:
 
 1. **Namespacing.** `place_mappings.raw_string` is UNIQUE across *all* source
    libraries, so a bare `ווארשא` could collide with another project's row. We
