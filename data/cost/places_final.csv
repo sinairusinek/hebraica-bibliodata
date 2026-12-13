@@ -1,0 +1,201 @@
+raw_string,norm_string,candidate_id,candidate_label,geonames_id,latitude,longitude,country_qid,kima_id
+BHB:קלה / Chufut Kale,Chufut-Kale (Ukraine),Q1017178,Chufut-Kale,,44.74102778,33.92446667,,18962
+BHB:שטוטגרט / Stuttgart,Stuttgart (Germany),Q1022,Stuttgart,2825297,48.7775,9.18,Q183,305
+BHB:קרלסרוה / Karlsruhe,Karlsruhe (Germany),Q1040,Karlsruhe,2892794,49.016666666667,8.4,Q183,486
+BHB:המבורג / Hamburg,Hamburg (Germany),Q1055,Hamburg,2911298,53.55,10,Q183,994
+BHB:פרג / Prague,Prague (Czech Republic),Q1085,Prague,3067696,50.0875,14.4213888888889,Q213,638
+BHB:לובן / Louvain,Louvain (Belgium),Q118958,Louvain,3093040,50.8775,4.704444,Q31,176
+BHB:ואדי אלחגארה / Guadalajara,Guadalajara (Spain),Q11953,Guadalajara,6357912,40.633333333333,-3.1666666666667,Q29,7490
+BHB:איחר / Hijar,"Híjar (Teruel, Spain)",Q1228427,Híjar,,41.1747377,-0.4515985,Q29,10126
+BHB:אנטורפן / Antwerp,Antwerp (Belgium),Q12892,Antwerp,2803138,51.2211111111111,4.39972222222222,Q31,643
+BHB:פזרו / Pesaro,Pesaro (Italy),Q13134,Pesaro,3171173,43.91015,12.9133,Q38,1686
+BHB:פנו / Fano,Fano (Italy),Q13142,Fano,,43.843530555556,13.019755555556,Q38,9794
+BHB:רג'יו / Reggio,Reggio Emilia (Italy),Q13360,Reggio Emilia,3169522,44.7,10.633333333333,Q38,495
+BHB:פררה / Ferrara,Ferrara (Italy),Q13362,Ferrara,6299592,44.835297,11.619865,Q38,423
+BHB:רימיני / Rimini,Rimini (Italy),Q13369,Rimini,6541863,44.059444444444,12.568333333333,Q38,449
+BHB:פיזה / Pisa,Pisa (Italy),Q13375,Pisa,3170647,43.716666666667,10.4,Q38,251
+BHB:אוסטרה / Ostrog,Ostroh (Ukraine),Q140671,Ostroh,698232,50.333333333333,26.516666666667,Q212,633
+BHB:ברנו / Brno,Brno (Czech Republic),Q14960,Brno,3078610,49.195277777778,16.608333333333,Q213,7728
+BHB:סמורה / Zamora,Zamora (Spain),Q15696,Zamora,,41.503333333333,-5.7555555555556,Q29,7505
+BHB:פרו (עיר) / Faro,Faro (Portugal),Q159457,Faro,,37.0161111111111,-7.935,Q45,14606
+BHB:גנואה / Genoa,Genoa (Italy),Q16183,Genoa,3176219,44.411155555556,8.9326611111111,Q38,877
+BHB:אלטונה / Altona,"Hamburg-Altona (Hamburg, Germany)",Q1630,Hamburg-Altona,,53.55,9.9333,Q183,82677
+BHB:אלס / Olesnica,Als Island (Denmark),Q165383,Als Island,2624789,54.983333333333,9.9166666666667,Q35,1928
+BHB:קיל / Kiel,Kiel (Germany),Q1707,Kiel,,54.323333333333,10.139444444444,Q183,7509
+BHB:הנובר / Hanover,Hannover (Germany),Q1715,Hannover,2910831,52.374444444444,9.7386111111111,Q183,979
+BHB:Thessaloniki,Thessalonikē (Greece),Q17151,Thessalonikē,734077,40.6402777777778,22.9355555555556,Q41,103
+BHB:שלוניקי,Thessalonikē (Greece),Q17151,Thessalonikē,734077,40.6402777777778,22.9355555555556,Q41,103
+BHB:שלוניקי / Tessaloniki,Thessalonikē (Greece),Q17151,Thessalonikē,734077,40.6402777777778,22.9355555555556,Q41,103
+BHB:שלוניקי / Thessaloniki,Thessalonikē (Greece),Q17151,Thessalonikē,734077,40.6402777777778,22.9355555555556,Q41,103
+BHB:דרזדן / Dresden,Dresden (Germany),Q1731,Dresden,2935022,51.05089,13.73832,Q183,627
+BHB:וינה / Vienna,Vienna (Austria),Q1741,Vienna,2761369,48.2083333333333,16.3725,Q40,945
+BHB:קופנהגן / Copenhagen,Copenhagen (Denmark),Q1748,Copenhagen,2618425,55.676111111111,12.568888888889,Q35,390
+BHB:דנציג / Danzig,Gdańsk (Poland),Q1792,Gdańsk,3099434,54.3482907,18.6540233,Q36,920
+BHB:פרנקפורט דמין / Frankfort on the Main,Frankfurt am Main (Germany),Q1794,Frankfurt am Main,2925533,50.1105555555556,8.68222222222222,Q183,422
+BHB:פרנקפורט דמין / Frankfort on the main,Frankfurt am Main (Germany),Q1794,Frankfurt am Main,2925533,50.1105555555556,8.68222222222222,Q183,422
+BHB:ברסלאו / Breslau,Wrocław (Poland),Q1799,Wrocław,3081368,51.11,17.0325,Q36,951
+BHB:גרודנו / Grodno,Hrodna (Belarus),Q181376,Hrodna,627904,53.666666666667,23.816666666667,Q184,882
+BHB:קניגסברג / Koenigsberg,Kaliningrad (Russia),Q1829,Kaliningrad,554234,54.716666666,20.5,Q159,405
+BHB:ונדסבק / Wandsbeck,Wandsbek (Germany),Q1833,Wandsbek,2911285,53.582033333333,10.084261111111,Q183,1691
+BHB:צפת / Safed,Tsefat (Israel),Q188336,Tsefat,293100,32.965833333,35.498333333,Q801,377
+BHB:בולוניה / Bologna,Bologna (Italy),Q1891,Bologna,3181928,44.493888888889,11.342777777778,Q38,514
+BHB:סביונטה / Riva,Riva (Italy),Q194136,Riva,8949148,45.883333333333,10.85,Q38,7692
+BHB:ריוה דטרנטו / Riva,Riva (Italy),Q194136,Riva,8949148,45.883333333333,10.85,Q38,7692
+BHB:קונסקה וולה / Konskowola,Końskowola (Poland),Q1959,Końskowola,768217,51.416666666667,22.05,Q36,175
+BHB:לודווה / Lodeve,Lodève (France),Q198650,Lodève,2997936,43.731666666667,3.3194444444444,Q142,10207
+BHB:קיטן / Koethen,Kutno (Poland),Q202160,Kutno,3094170,52.233333333333,19.366666666667,Q36,384
+BHB:ורונה / Verona,Verona (Italy),Q2028,Verona,3164527,45.438158333,10.993741666,Q38,950
+BHB:פירנצה / Florence,Florence (Italy),Q2044,Florence,3176959,43.771388888889,11.254166666667,Q38,411
+BHB:ליפציג / Leipzig,Leipzig (Germany),Q2079,Leipzig,2879139,51.34,12.375,Q183,579
+BHB:לינויל / Luneville,Lunéville (France),Q208794,Lunéville,2997110,48.589444444444,6.5016666666667,Q142,16809
+BHB:מינקוביץ / Minkovtsy,"Mynʹkivt︠s︡i (Dunai︠e︡vet︠s︡ʹkyĭ raĭon, Ukraine)",Q2089710,Mynʹkivt︠s︡i,,48.853888888889,27.1075,Q212,22387
+BHB:נירנברג / Nuernberg,Nuremberg (Germany),Q2090,Nuremberg,2861650,49.4538888888889,11.0775,Q183,10
+BHB:וילנה / Vilnius,Vilnius (Lithuania),Q216,Vilnius,593116,54.6872222222222,25.28,Q37,943
+BHB:לשצ'וב / Laszczow,Laszczow (Poland),Q2167485,Laszczow,766692,50.53332,23.72562,Q36,1681
+BHB:רומא / Rome,Rome (Italy),Q220,Rome,3169070,41.893055555556,12.482777777778,Q38,440
+BHB:הומבורג / Homburg,"Homburg (Saarland, Germany)",Q22635714,Homburg,2660308,47.63469,9.00756,Q39,329
+BHB:הומבורג / Honburg,"Homburg (Saarland, Germany)",Q22635714,Homburg,2660308,47.63469,9.00756,Q39,329
+BHB:מץ / Metz,Metz (France),Q22690,Metz,,49.119722222222,6.1769444444444,Q142,672
+BHB:הגנו / Haguenau,Haguenau (France),Q22730,Haguenau,3014078,48.816666666667,7.7877777777778,Q142,14881
+BHB:ליריה / Liria,Liria (Spain),Q23067,Liria,371372,39.6258293,-0.5961102,Q29,12878
+BHB:אדינבורג / Edinburgh,Edinburgh (Scotland),Q23436,Edinburgh,2650225,55.9533333333333,-3.18916666666667,Q145,748
+BHB:ברמן / Bremen,Bremen (Germany),Q24879,Bremen,2944388,53.0758333333333,8.80722222222222,Q183,580
+BHB:אדריאנופולי / Adrianople,Dronfield (England),Q2499345,Dronfield,,53.3024,-1.4664,Q145,86585
+BHB:טרינו / Trino,Trino (Italy),Q25213,Trino,3165165,45.195277777778,8.2961111111111,Q38,1745
+BHB:אופסלה / Uppsala,Uppsala (Sweden),Q25286,Uppsala,2666199,59.849760548324,17.638946597524,Q34,6296
+BHB:לינצ'פינג / Linkoeping,Linköping (Sweden),Q25413,Linköping,,58.409418037448,15.625656134134,Q34,6457
+BHB:שטיר / Steyr,Steyr (Austria),Q260320,Steyr,,48.05,14.416666666667,Q40,8268
+BHB:נפולי,Naples (Italy),Q2634,Naples,3172394,40.8358333333333,14.2486111111111,Q38,673
+BHB:נפולי / Naples,Naples (Italy),Q2634,Naples,3172394,40.8358333333333,14.2486111111111,Q38,673
+BHB:ורשה / Warsaw,Warsaw (Poland),Q270,Warsaw,756135,52.23,21.0111111111111,Q36,953
+BHB:אוגסבורג / Augsburg,Augsburg (Germany),Q2749,Augsburg,,48.371666666667,10.898333333333,Q183,6127
+BHB:בראונשויג / Brunswick,Braunschweig (Germany),Q2773,Braunschweig,,52.269166666667,10.521111111111,Q183,6796
+BHB:פירט / Fuerth,Porat (Israel),Q2776285,Porat,293908,32.2779,34.9489,Q801,124
+BHB:מודנה / Modena,Modena (Italy),Q279,Modena,6541461,44.64582,10.92572,Q38,153
+BHB:הלה / Halle,Halle an der Saale (Germany),Q2814,Halle an der Saale,,51.4827777777778,11.9697222222222,Q183,7281
+BHB:פריבורג / Freiburg im Breisgau,Freiburg im Breisgau (Germany),Q2833,Freiburg im Breisgau,2925177,47.995,7.85,Q183,685
+BHB:ליבק / Luebeck,Lübeck (Germany),Q2843,Lübeck,2159409,53.869722222222,10.686388888889,Q183,10340
+BHB:רוסטוק / Rostock,Rostock (Germany),Q2861,Rostock,2844588,54.083333333333,12.133333333333,Q183,446
+BHB:קסל / Kassel,Kassel (Germany),Q2865,Kassel,2892518,51.315777777778,9.4979166666667,Q183,8873
+BHB:ספרד / Spain,Spain,Q29,Spain,,40.2,-3.5,Q29,6471
+BHB:הידלברג / Heidelberg,Heidelberg (Germany),Q2966,Heidelberg,2907911,49.412222222222,8.71,Q183,10485
+BHB:גטינגן / Goettingen,Göttingen (Germany),Q3033,Göttingen,2918632,51.533888888889,9.9355555555556,Q183,936
+BHB:אופנבך / Offenbach,Offenbach am Main (Germany),Q3042,Offenbach am Main,3220975,50.1,8.7666666666667,Q183,8408
+BHB:הדרנהים / Heddernheim,"Heddernheim (Frankfurt am Main, Germany)",Q314062,Heddernheim,2908403,50.165277777778,8.6472222222222,Q183,324
+BHB:רדלהים / Roedelheim,Rödelheim (Germany),Q314187,Rödelheim,2846092,50.131666666667,8.6097222222222,Q183,1729
+BHB:קרקוב,Krakow (Poland),Q31487,Krakow,3094802,50.061388888889,19.937222222222,Q36,489
+BHB:קרקוב / Cracow,Krakow (Poland),Q31487,Krakow,3094802,50.061388888889,19.937222222222,Q36,489
+BHB:ינה / Jena,Jena (Germany),Q3150,Jena,2895044,50.927222222222,11.586388888889,Q183,851
+BHB:קופיל / Kopyl,"Cappel (Lower Saxony, Germany)",Q31928448,Cappel,,53.73333,8.58333,Q183,6069
+BHB:אוקספורד / Oxford,Oxford (England),Q34217,Oxford,,51.751944444444,-1.2577777777778,Q145,7996
+BHB:פייבה די סקו / Piove di Sacco,Piove di Sacco (Italy),Q34317,Piove di Sacco,3170657,45.297692,12.036814,Q38,18396
+BHB:קימבריג' / Cambridge,Cambridge (England),Q350,Cambridge,2653941,52.208055555556,0.1225,Q145,438
+BHB:תוניס / Tunis,Tunis (Tunisia),Q3572,Tunis,2464470,36.800833333333,10.18,Q948,7979
+BHB:אזמיר / Izmir,İzmir (Turkey),Q35997,İzmir,311046,38.41273,27.13838,Q43,707
+BHB:פולין / Poland,Poland,Q36,Poland,,52,19,Q36,7313
+BHB:לבוב / Lvov,Lʹviv (Ukraine),Q36036,Lʹviv,702550,49.8425,24.0322222222222,,166
+BHB:קלן / Cologne,Cologne (Germany),Q365,Cologne,2886242,50.942222222222,6.9577777777778,Q183,437
+BHB:הג / Hague,Hague (Netherlands),Q36600,Hague,2747373,52.08,4.31,Q55,978
+"BHB:הג / Hague, The",Hague (Netherlands),Q36600,Hague,2747373,52.08,4.31,Q55,978
+BHB:Lublin,Lublin (Poland),Q37333,Lublin,765876,51.25,22.566666666667,Q36,174
+BHB:לובלין,Lublin (Poland),Q37333,Lublin,765876,51.25,22.566666666667,Q36,174
+BHB:לובלין / Lublin,Lublin (Poland),Q37333,Lublin,765876,51.25,22.566666666667,Q36,174
+BHB:דמשק / Damascus,Damascus (Syria),Q3766,Damascus,170654,33.513055555556,36.291944444444,Q858,939
+BHB:איטליה / Italy,Italy,Q38,Italy,,42.5,12.5,Q38,6258
+BHB:מנטובה / Italy,Italy,Q38,Italy,,42.5,12.5,Q38,6258
+BHB:הנאו,Hanau (Germany),Q3802,Hanau,2911007,50.13423,8.91418,Q183,319
+BHB:הנאו / Hanau,Hanau (Germany),Q3802,Hanau,2911007,50.13423,8.91418,Q183,319
+BHB:טיבינגן / Tuebingen,Tübingen (Germany),Q3806,Tübingen,2820860,48.52,9.0555555555556,Q183,7970
+BHB:קונסטנץ / Constance,Konstanz (Germany),Q3834,Konstanz,2885679,47.66033,9.17582,Q183,1675
+BHB:וורמס / Worms,Worms (Germany),Q3852,Worms,,49.631944444444,8.3652777777778,Q183,7776
+BHB:גיסן / Giessen,"Giessen (Hesse, Germany)",Q3874,Giessen,,50.5833333333333,8.66666666666667,Q183,8402
+BHB:במברג / Bamberg,Bamberg (Germany),Q3936,Bamberg,2952984,49.891666666667,10.891666666667,Q183,141
+BHB:נויביד / Neuwied,Neuwied (Germany),Q3967,Neuwied,2863840,50.428611111111,7.4613888888889,Q183,12985
+BHB:פרנקפורט דאודר / Frankfort on the Oder,Frankfurt an der Oder (Germany),Q4024,Frankfurt an der Oder,,52.3420833333333,14.5516666666667,Q183,10341
+BHB:קושטא,Istanbul (Turkey),Q406,Istanbul,745044,41.01,28.960277777,Q43,533
+BHB:קושטא / Istanbul,Istanbul (Turkey),Q406,Istanbul,745044,41.01,28.960277777,Q43,533
+BHB:קושטא / Izmir,Istanbul (Turkey),Q406,Istanbul,745044,41.01,28.960277777,Q43,533
+BHB:ביאלוזרקה / Belozerka,Białozórka (Ukraine),Q4082469,Białozórka,712506,49.76779,26.18301,Q212,349
+BHB:גריפסולד / Greifswald,Greifswald (Germany),Q4098,Greifswald,2917788,54.083333333333,13.383333333333,Q183,10899
+BHB:פרנקר / Franeker,Franeker (Netherlands),Q41974,Franeker,2755845,53.1875,5.54,Q55,372
+BHB:שונצינו,Soncino (Italy),Q42936,Soncino,3166399,45.4,9.8666666666667,Q38,1739
+BHB:שונצינו / Soncino,Soncino (Italy),Q42936,Soncino,3166399,45.4,9.8666666666667,Q38,1739
+BHB:סביונטה / Sabbioneta,Sabbioneta (Italy),Q43014,Sabbioneta,,44.999166666667,10.489722222222,Q38,8446
+BHB:פוריצק / Poryck,Pavlivka (Ukraine),Q4341611,Pavlivka,697839,49.60864,38.70917,Q212,1651
+BHB:אלטדורף / Altdorf,"Altdorf (Nürnberger Land, Germany)",Q435295,Altdorf,,49.3875,11.356944444444,Q183,6499
+BHB:לידן / Leiden,Leiden (Netherlands),Q43631,Leiden,2751773,52.16,4.49,Q55,134
+BHB:ליון / Lyon,Lyon (France),Q456,Lyon,2996944,45.758888888889,4.8413888888889,Q142,10071
+BHB:זוליכאו / Sulechow,"Sulechów (Zielona Góra, Poland)",Q457865,Sulechów,,52.083333333333,15.616666666667,Q36,15566
+BHB:אלקלה דה אנרס / Alcala de Henares,Alcalá de Henares (Spain),Q46940,Alcalá de Henares,3130616,40.481815,-3.364305,Q29,7553
+BHB:פרוסניץ / Prostejov,Prostějov (Czech Republic),Q470445,Prostějov,3067421,49.472222222222,17.110555555556,Q213,417
+BHB:הלמשטט / Helmstedt,Helmstedt (Germany),Q486562,Helmstedt,2906676,52.228055555556,11.010555555556,Q183,6830
+BHB:דסאו / Dessau,Dessau (Germany),Q487070,Dessau,2937959,51.834166666667,12.246111111111,Q183,973
+BHB:טורינו / Torino,Turin (Italy),Q495,Turin,3165524,45.0791666666667,7.67611111111111,Q38,779
+BHB:איכנהאוזן / Ichenhausen,Ichenhausen (Germany),Q503202,Ichenhausen,2896776,48.37119,10.30706,Q183,337
+BHB:זולצבך / Sulzbach,Sulzbach-Rosenberg (Germany),Q503633,Sulzbach-Rosenberg,2824801,49.5,11.75,Q183,6096
+BHB:טינגן / Thiengen,Waldshut-Tiengen (Germany),Q505433,Waldshut-Tiengen,,47.623055555556,8.2144444444444,Q183,76200
+BHB:אורטונה / Ortona,Ortona (Italy),Q51256,Ortona,,42.355658333333,14.403594444444,Q38,8449
+BHB:איזני / Isny,Isny im Allgau (Germany),Q513446,Isny im Allgau,2895638,47.691944444444,10.039444444444,Q183,1000
+BHB:Wilhermsdorf,Wilhermsdorf (Germany),Q541454,Wilhermsdorf,2808649,49.486388888889,10.718055555556,Q183,19513
+BHB:וילהרמסדורף,Wilhermsdorf (Germany),Q541454,Wilhermsdorf,2808649,49.486388888889,10.718055555556,Q183,19513
+BHB:וילהרמסדורף / Wilhermsdorf,Wilhermsdorf (Germany),Q541454,Wilhermsdorf,2808649,49.486388888889,10.718055555556,Q183,19513
+BHB:וילהרמסדורף / Wilmersdorf,Wilhermsdorf (Germany),Q541454,Wilhermsdorf,2808649,49.486388888889,10.718055555556,Q183,19513
+BHB:טריסטה / Trieste,Trieste (Italy),Q546,Trieste,3165185,45.6502777777778,13.7702777777778,Q38,763
+BHB:הרדרויק / Harderwijk,Harderwijk (Netherlands),Q58931,Harderwijk,2754848,52.350555555556,5.6172222222222,Q55,9729
+BHB:ליסבון / Lisbon,Lisbon (Portugal),Q597,Lisbon,2267057,38.708042,-9.139016,Q45,136
+BHB:פדובה / Padua,Padua (Italy),Q617,Padua,3171728,45.406388888889,11.877777777778,Q38,83
+BHB:ברשה / Brescia,Brescia (Italy),Q6221,Brescia,3181554,45.538888888889,10.220280555556,Q38,7635
+BHB:קרמונה / Cremona,Cremona (Italy),Q6231,Cremona,3177838,45.1333333333333,10.0247222222222,Q38,364
+BHB:זולקוה / Zolochiv,"Zolochiv (Lʹvivsʹka oblastʹ, Ukraine)",Q623594,Zolochiv,686896,49.807490888889,24.903061305556,Q212,1701
+BHB:מנטובה,Mantua (Italy),Q6247,Mantua,3174051,45.156388888889,10.791111111111,Q38,1627
+BHB:מנטובה / Mantoua,Mantua (Italy),Q6247,Mantua,3174051,45.156388888889,10.791111111111,Q38,1627
+BHB:מנטובה / Mantua,Mantua (Italy),Q6247,Mantua,3174051,45.156388888889,10.791111111111,Q38,1627
+BHB:מנטובה / Nantova,Mantua (Italy),Q6247,Mantua,3174051,45.156388888889,10.791111111111,Q38,1627
+BHB:אויניון / Avignon,Avignon (France),Q6397,Avignon,3035681,43.948611111111,4.8083333333333,Q142,8270
+BHB:ברלין / Berlin,Berlin (Germany),Q64,Berlin,2950159,52.516666666667,13.383333333333,Q183,578
+BHB:Venice,Venice (Italy),Q641,Venice,3164603,45.439722222222,12.331944444444,Q38,949
+BHB:ונציה,Venice (Italy),Q641,Venice,3164603,45.439722222222,12.331944444444,Q38,949
+BHB:ונציה / Venice,Venice (Italy),Q641,Venice,3164603,45.439722222222,12.331944444444,Q38,949
+BHB:ונציה / Vnice,Venice (Italy),Q641,Venice,3164603,45.439722222222,12.331944444444,Q38,949
+"BHB:פראוסניץ, שלזיה / Prusice (Silesia, Pol.)",Prusice (Poland),Q644079,Prusice,,51.371111111111,16.961944444444,Q36,81197
+BHB:סטרזבור / Strasbourg,Strasbourg (France),Q6602,Strasbourg,2973783,48.58392,7.74553,Q142,1742
+BHB:פרג,Perg (Austria : Politischer Bezirk),Q660530,Perg,,48.272,14.683,Q40,77812
+BHB:ליוורנו,Livorno (Italy),Q6761,Livorno,3174659,43.55,10.316666666,Q38,132
+BHB:ליוורנו / Livorno,Livorno (Italy),Q6761,Livorno,3174659,43.55,10.316666666,Q38,132
+BHB:ויטנברג / Wittenberg,"Wittenberg (Saxony-Anhalt, Germany)",Q6837,Wittenberg,,51.8671,12.6484,Q183,7310
+BHB:קליוה / Cleves,"Kleve (North Rhine-Westphalia, Germany)",Q6842,Kleve,,51.79,6.14,Q183,72554
+BHB:נובי דבור / Nowy Dwor Mazowiecki,Nowy Dwór Mazowiecki (Poland),Q690039,Nowy Dwór Mazowiecki,7532456,52.433333333,20.683333333,Q36,42
+BHB:גותה / Gotha,Gotha (Germany),Q6986,Gotha,,50.948888888889,10.718333333333,Q183,6844
+BHB:וקלסדורף / Wekelsdorf,Kalsdorf (Austria),Q700550,Kalsdorf,2774895,46.966111111111,15.481666666667,Q40,18073
+BHB:יסניץ / Jessnitz,Jessnitz (Germany),Q701018,Jessnitz,2894948,51.683333333333,12.3,Q183,24722
+BHB:ז'נוה / Geneva,Geneva (Switzerland),Q71,Geneva,2660646,46.2,6.15,Q39,955
+BHB:גרמניה / Germany,Germany (West),Q713750,Germany,2921044,50.733888888889,7.0997222222222,,9524
+"BHB:גרמניה, / Germany",Germany (West),Q713750,Germany,2921044,50.733888888889,7.0997222222222,,9524
+BHB:ציריך / Zurich,Zurich (Switzerland),Q72,Zurich,2657896,47.3744444444444,8.54111111111111,Q39,434
+BHB:Amsterdam,Amsterdam (Netherlands),Q727,Amsterdam,2759794,52.3727777777778,4.89361111111111,Q55,550
+BHB:אמשטרדם,Amsterdam (Netherlands),Q727,Amsterdam,2759794,52.3727777777778,4.89361111111111,Q55,550
+BHB:אמשטרדם / Amsterdam,Amsterdam (Netherlands),Q727,Amsterdam,2759794,52.3727777777778,4.89361111111111,Q55,550
+BHB:שקלוב / Shklov,Shkloŭ (Belarus),Q730175,Shkloŭ,622034,54.208333333,30.286944444,Q184,262
+BHB:גרונינגן / Groningen,Groningen (Netherlands),Q749,Groningen,2755251,53.2188888888889,6.5675,Q55,805
+BHB:בזל,Basel (Switzerland),Q78,Basel,2661604,47.560555555556,7.5905555555556,Q39,521
+BHB:בזל / Basel,Basel (Switzerland),Q78,Basel,2661604,47.560555555556,7.5905555555556,Q39,521
+BHB:אוטרכט / Utrecht,Utrecht (Netherlands),Q803,Utrecht,2745912,52.0908333333333,5.12166666666667,Q55,742
+BHB:פס / Fez,Fès (Morocco),Q80985,Fès,,34.0433333333333,-5.00333333333333,Q1028,75700
+BHB:לונדון,London (England),Q84,London,2643743,51.507222222222,-0.1275,Q145,688
+BHB:לונדון / London,London (England),Q84,London,2643743,51.507222222222,-0.1275,Q145,688
+BHB:רג'יו די קלבריאה / Reggio Di Calabria,Reggio di Calabria (Italy),Q8471,Reggio di Calabria,6542287,38.114438888889,15.65,Q38,9574
+BHB:קהיר / Cairo,Cairo (Egypt),Q85,Cairo,360630,30.0444444444444,31.2358333333333,Q79,665
+BHB:סלויטה / Slavuta,Slavuta (Ukraine),Q856018,Slavuta,693581,50.3,26.866666666667,Q212,846
+BHB:זולקוה,Z︠H︡ovkva (Ukraine),Q864836,Z︠H︡ovkva,687093,50.066666666667,23.966666666667,Q212,1703
+BHB:זולקוה / Zholkva,Z︠H︡ovkva (Ukraine),Q864836,Z︠H︡ovkva,687093,50.066666666667,23.966666666667,Q212,1703
+BHB:Paris,Paris (France),Q90,Paris,2988507,48.856577777778,2.3518277777778,Q142,419
+BHB:פריס,Paris (France),Q90,Paris,2988507,48.856577777778,2.3518277777778,Q142,419
+BHB:פריס / Paris,Paris (France),Q90,Paris,2988507,48.856577777778,2.3518277777778,Q142,419
+BHB:קירי / Chieri,Chieri (Italy),Q9269,Chieri,3178818,45.013884,7.822354,Q38,363
+BHB:דובנו / Dubno,Dubno (Ukraine),Q932184,Dubno,709540,50.41694,25.73432,Q212,895
+BHB:טורקה / Turka,"Turka (Lʹvivsʹka oblastʹ, Ukraine)",Q932234,Turka,690960,49.154444444444,23.03,Q212,1746
+BHB:ונגרוב / Wegrow,Węgrów (Poland),Q953156,Węgrów,756046,52.4,22.016666666,Q36,948
+BHB:דירנפורט / Dyhernfurt,Brzeg Dolny (Poland),Q995429,Brzeg Dolny,3102456,51.270833333333,16.720833333333,Q36,573
+BHB:דירנפורט / Dyhernfurth,Brzeg Dolny (Poland),Q995429,Brzeg Dolny,3102456,51.270833333333,16.720833333333,Q36,573
+BHB:פולנאה / Polonnoye,Polonne (Ukraine),Q997351,Polonne,696660,50.116666666667,27.516666666667,Q212,1721
+BHB:קורץ / Korets,Koret︠s︡ʹ (Ukraine),Q997398,Koret︠s︡ʹ,704968,50.616666666667,27.166666666667,Q212,675

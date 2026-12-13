@@ -7,10 +7,17 @@ Hanover	הנובר	7852	Hanover (N.H.)	979	Hannover (Germany)	Q1715	2	homograph_
 Brunswick	בראונשויג	10090	Brunswick (Me.)	6796	Braunschweig (Germany)	Q2773	1	homograph_wrong_continent
 Grodno	גרודנו	9007	Grodno (Poland : Powiat)	882	Hrodna (Belarus)	Q181376	55	wrong_country; Q673875 is a Polish VILLAGE at 53.97/14.53 in the Baltic, 600 km from the Hebrew press. Kima coords agree with Wikidata, so only the country betrays it -- a plausibility box does NOT catch this.
 Koenigsberg	קניגסברג	15703	Kongsberg (Norway)	405	Kaliningrad (Russia)	Q1829	23	homograph_wrong_country; Kongsberg Norway matched for Koenigsberg (Prussia). The Hebrew press is Königsberg i. Pr., now Kaliningrad.
-Chufut Kale	צופוט קלה	17942	Kala (Mali)	18962	Chufut-Kale (Ukraine)	Q1017178	4	homograph_wrong_continent; matched Kala MALI at lat -4.7 (Congo basin). Kima HAS Chufut-Kale, the Karaite fortress in Crimea, at 18962 with a QID.
-Ostrog	אוסטרוג	90716	Ostra (Marche, Italy)	633	Ostroh (Ukraine)	Q140671	21	homograph_wrong_country; matched Ostra in the Italian Marche. The press is Ostroh in Volhynia, Kima 633 with QID and coords.
+Chufut Kale	קלה	17942	Kala (Mali)	18962	Chufut-Kale (Ukraine)	Q1017178	4	homograph_wrong_continent; matched Kala MALI at lat -4.7 (Congo basin). Kima HAS Chufut-Kale, the Karaite fortress in Crimea, at 18962 with a QID.
+Ostrog	אוסטרה	90716	Ostra (Marche, Italy)	633	Ostroh (Ukraine)	Q140671	21	homograph_wrong_country; matched Ostra in the Italian Marche. The press is Ostroh in Volhynia, Kima 633 with QID and coords.
 Oxford	אוקספורד	6825	Oxford (Ohio)	7996	Oxford (England)	Q34217	22	homograph_wrong_continent; matched Oxford OHIO. The Hebrew-press Oxford is the English university town.
 Guadalajara	ואדי אלחגארה	7432	Guadalajara (Mexico)	7490	Guadalajara (Spain)	Q11953	8	homograph_wrong_continent; matched Guadalajara MEXICO. Hebrew ואדי אלחגארה is the Arabic Wadi al-Hijara, i.e. the Castilian town -- a pre-expulsion Sephardi imprint, not New Spain.
 Thiengen	טינגן	8421	Tianjin (China)	76200	Waldshut-Tiengen (Germany)	Q505433	6	fold_heb_false_positive; the Hebrew consonantal fold collapsed טינגן onto Tianjin, CHINA. The press is Tiengen in the Klettgau, now Waldshut-Tiengen.
 	קושטא	8934	Key West (Fla.)	533	Istanbul (Turkey)	Q406	2	fold_heb_false_positive; קושטא (Kushta) is the standard Hebrew name for Constantinople/Istanbul; the fold matched Key West, FLORIDA.
 Cleves	קליוה	1266	Hekla (Iceland)	72554	Kleve (North Rhine-Westphalia, Germany)	Q6842	1	fold_heb_false_positive; matched Hekla, ICELAND (a volcano). The press is Kleve on the Lower Rhine.
+Sulzbach	זולצבך		(no exact match; Kima holds the qualified modern name)	6096	Sulzbach-Rosenberg (Germany)	Q503633	228	unmatched_qualified_name; resolved by hand in docs/place-match-residue.md §3a. Kima has the merged modern municipality.
+Dyhernfurth	דירנפורט		(no exact match; Kima holds the modern Polish name)	573	Brzeg Dolny (Poland)	Q995429	196	unmatched_modern_name; BHB uses the German exonym, Kima the official Polish form. Kima also holds דירנפורט as a variant.
+Offenbach	אופנבך		(no exact match; Kima holds the qualified name)	8408	Offenbach am Main (Germany)	Q3042	122	unmatched_qualified_name; docs/place-match-residue.md §3a.
+Wandsbeck	ונדסבק		(no exact match; spelling differs by one letter)	1691	Wandsbek (Germany)	Q1833	29	unmatched_spelling; BHB ונדסבק vs Kima ונדזבק (samekh/zayin).
+Poryck	פוריצק		(no exact match; Kima holds the modern Ukrainian name)	1651	Pavlivka (Ukraine)	Q4341611	8	unmatched_modern_name; BHB uses the Polish-era exonym.
+Danzig	דנציג		(no exact match; Kima holds the modern Polish name)	920	Gdańsk (Poland)	Q1792	2	unmatched_modern_name; BHB uses the German exonym.
+Linkoeping	לינצ'פינג		(no exact match; diacritic in Kima's form)	6457	Linköping (Sweden)	Q25413	1	unmatched_diacritic; Kima Linköping carries no GeoNames id, so geonames_id stays NULL.

@@ -12,10 +12,13 @@ Berlin	ברלין	303	578	Berlin (Germany)	Q64	1	2950159	2950159;2950157;6547383
 Cracow	קרקוב	286	489	Krakow (Poland)	Q31487	1	3094802	6690154;3094802	corroborated_of_several	0.0	
 Frankfort on the Main	פרנקפורט דמין	230	422	Frankfurt am Main (Germany)	Q1794	1	2925533	2925533;6553153;3220968	corroborated_of_several	0.0	
 Frankfort on the Oder	פרנקפורט דאודר	229	10341	Frankfurt an der Oder (Germany)	Q4024	1		2925535	derived	0.0	
+Sulzbach	זולצבך	228	6096	Sulzbach-Rosenberg (Germany)	Q503633	1	2824801	2824801;6558258	corroborated_of_several	0.0	
+Dyhernfurth	דירנפורט	196	573	Brzeg Dolny (Poland)	Q995429	1	3102456	3102456	agree	0.0	
 Lublin	לובלין	165	174	Lublin (Poland)	Q37333	1	765876	765876;7530970;7532869	corroborated_of_several	0.0	
 Wilhermsdorf	וילהרמסדורף	158	19513	Wilhermsdorf (Germany)	Q541454	1	2808649	6558659	disagree_same_place	0.0	
 Lvov	לבוב	141	166	Lʹviv (Ukraine)	Q36036	1	702550	702550	agree	0.1	
 Basel	בזל	126	521	Basel (Switzerland)	Q78	1	2661604	7285161	disagree_same_place	0.3	
+Offenbach	אופנבך	122	8408	Offenbach am Main (Germany)	Q3042	1	3220975	3220975	agree	0.0	
 Altona	אלטונה	120	82677	Hamburg-Altona (Hamburg, Germany)	Q1630	1		2911296	derived	0.0	
 Vienna	וינה	116	945	Vienna (Austria)	Q1741	1	2761369	2761369	agree	0.0	
 London	לונדון	110	688	London (England)	Q84	1	2643743	2643743	agree	0.0	
@@ -44,6 +47,7 @@ Rome	רומא	35	440	Rome (Italy)	Q220	1	3169070	3169070	agree	0.0
 Leipzig	ליפציג	33	579	Leipzig (Germany)	Q2079	1	2879139	2879137;2879139	corroborated_of_several	0.1	
 Florence	פירנצה	30	411	Florence (Italy)	Q2044	1	3176959	6542285	disagree_same_place	0.0	
 Germany	גרמניה	29	9524	Germany (West)	Q713750	1	2921044	11612754	disagree_same_place	0.0	
+Wandsbeck	ונדסבק	29	1691	Wandsbek (Germany)	Q1833	1	2911285	2911285	agree	0.0	
 Halle	הלה	27	7281	Halle an der Saale (Germany)	Q2814	1		2911516	derived	0.0	
 Naples	נפולי	26	673	Naples (Italy)	Q2634	1	3172394	3172395	disagree_same_place	0.0	
 Verona	ורונה	25	950	Verona (Italy)	Q2028	1	3164527	6541865	disagree_same_place	0.1	
@@ -81,6 +85,7 @@ Roedelheim	רדלהים	9	1729	Rödelheim (Germany)	Q314187	1	2846092	2846092	ag
 Guadalajara	ואדי אלחגארה	8	7490	Guadalajara (Spain)	Q11953	1	6357912	6357912	agree	0.0	
 Helmstedt	הלמשטט	8	6830	Helmstedt (Germany)	Q486562	1	2906676	6557378	disagree_same_place	0.0	
 Neuwied	נויביד	8	12985	Neuwied (Germany)	Q3967	1	2863840	6557317	disagree_same_place	0.0	
+Poryck	פוריצק	8	1651	Pavlivka (Ukraine)	Q4341611	1	697839	697839	agree	0.2	
 Rimini	רימיני	8	449	Rimini (Italy)	Q13369	1	6541863	6541863	agree	0.0	
 Spain	ספרד	8	6471	Spain	Q29	1		2510769	derived	0.0	
 Trieste	טריסטה	8	763	Trieste (Italy)	Q546	1	3165185	3165186	disagree_same_place	0.0	
@@ -128,6 +133,8 @@ Wegrow	ונגרוב	3	948	Węgrów (Poland)	Q953156	1	756046	756046	agree	0.1
 Avignon	אויניון	2	8270	Avignon (France)	Q6397	1	3035681	3035681	agree	0.0	
 Cambridge	קימבריג'	2	438	Cambridge (England)	Q350	1	2653941	2653941	agree	0.0	
 Constance	קונסטנץ	2	1675	Konstanz (Germany)	Q3834	1	2885679	6559164	disagree_same_place	0.3	
+Danzig	דנציג	2	920	Gdańsk (Poland)	Q1792	1	3099434	3099434	agree	0.0	
+Dyhernfurt	דירנפורט	2	573	Brzeg Dolny (Poland)	Q995429	1	3102456	3102456	agree	0.0	
 Fez	פס	2	75700	Fès (Morocco)	Q80985	1		2548885	derived	0.0	
 Gotha	גותה	2	6844	Gotha (Germany)	Q6986	1		6550987	derived	1.2	
 Hanover	הנובר	2	979	Hannover (Germany)	Q1715	1	2910831	6559065	disagree_same_place	0.0	
@@ -171,6 +178,7 @@ Kassel	קסל	1	8873	Kassel (Germany)	Q2865	1	2892518	3220995;2892518	corroborat
 Kiel	קיל	1	7509	Kiel (Germany)	Q1707	1		2891122;6559052	ambiguous_wikidata	0.0	
 Kopyl	קופיל	1	6069	Cappel (Lower Saxony, Germany)	Q31928448	1		2940322	derived	0.0	
 Laszczow	לשצ'וב	1	1681	Laszczow (Poland)	Q2167485	1	766692	766692	agree	0.5	
+Linkoeping	לינצ'פינג	1	6457	Linköping (Sweden)	Q25413	1		2694762	derived	0.0	
 Louvain	לובן	1	176	Louvain (Belgium)	Q118958	1	3093040	2792483	disagree_same_place	0.0	
 Lublin		1	174	Lublin (Poland)	Q37333	1	765876	765876;7530970;7532869	corroborated_of_several	0.0	
 Luebeck	ליבק	1	10340	Lübeck (Germany)	Q2843	1	2159409	2875601;7602559;3249071	ambiguous_wikidata	0.0	ours_unlisted_by_wikidata

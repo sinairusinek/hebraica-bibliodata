@@ -12,13 +12,13 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 קרקוב	Cracow	286	1	exact	1	489	Krakow (Poland)	Q31487	3094802	50.061388888889	19.937222222222
 פרנקפורט דמין	Frankfort on the Main	230	1	fold_heb	0	422	Frankfurt am Main (Germany)	Q1794	2925533	50.1105555555556	8.68222222222222
 פרנקפורט דאודר	Frankfort on the Oder	229	1	corrected	0	10341	Frankfurt an der Oder (Germany)	Q4024		52.3420833333333	14.5516666666667
-זולצבך	Sulzbach	228	0		0						
-דירנפורט	Dyhernfurth	196	0		0						
+זולצבך	Sulzbach	228	1	corrected	0	6096	Sulzbach-Rosenberg (Germany)	Q503633	2824801	49.5	11.75
+דירנפורט	Dyhernfurth	196	1	corrected	0	573	Brzeg Dolny (Poland)	Q995429	3102456	51.270833333333	16.720833333333
 לובלין	Lublin	165	1	exact	1	174	Lublin (Poland)	Q37333	765876	51.25	22.566666666667
 וילהרמסדורף	Wilhermsdorf	158	1	exact	0	19513	Wilhermsdorf (Germany)	Q541454	2808649	49.486388888889	10.718055555556
 לבוב	Lvov	141	1	exact	1	166	Lʹviv (Ukraine)	Q36036	702550	49.8425	24.0322222222222
 בזל	Basel	126	1	exact	1	521	Basel (Switzerland)	Q78	2661604	47.560555555556	7.5905555555556
-אופנבך	Offenbach	122	0		0						
+אופנבך	Offenbach	122	1	corrected	0	8408	Offenbach am Main (Germany)	Q3042	3220975	50.1	8.7666666666667
 אלטונה	Altona	120	1	corrected	0	82677	Hamburg-Altona (Hamburg, Germany)	Q1630	NULL	53.55	9.9333
 וינה	Vienna	116	1	exact	1	945	Vienna (Austria)	Q1741	2761369	48.2083333333333	16.3725
 לונדון	London	110	1	exact	1	688	London (England)	Q84	2643743	51.507222222222	-0.1275
@@ -46,7 +46,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 רומא	Rome	35	1	exact	1	440	Rome (Italy)	Q220	3169070	41.893055555556	12.482777777778
 ליפציג	Leipzig	33	1	exact	1	579	Leipzig (Germany)	Q2079	2879139	51.34	12.375
 פירנצה	Florence	30	1	exact	1	411	Florence (Italy)	Q2044	3176959	43.771388888889	11.254166666667
-ונדסבק	Wandsbeck	29	0		0						
+ונדסבק	Wandsbeck	29	1	corrected	0	1691	Wandsbek (Germany)	Q1833	2911285	53.582033333333	10.084261111111
 גרמניה	Germany	29	1	exact	1	9524	Germany (West)	Q713750	2921044	50.733888888889	7.0997222222222
 הלה	Halle	27	1	corrected	0	7281	Halle an der Saale (Germany)	Q2814		51.4827777777778	11.9697222222222
 רוסיה-פולין	Russia-Poland	26	0		0						
@@ -89,7 +89,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 טורקה	Turka	8	1	exact	0	1746	Turka (Lʹvivsʹka oblastʹ, Ukraine)	Q932234	690960	49.154444444444	23.03
 ואדי אלחגארה	Guadalajara	8	1	corrected	0	7490	Guadalajara (Spain)	Q11953	6357912	40.633333333333	-3.1666666666667
 טריסטה	Trieste	8	1	exact	1	763	Trieste (Italy)	Q546	3165185	45.6502777777778	13.7702777777778
-פוריצק	Poryck	8	0		0						
+פוריצק	Poryck	8	1	corrected	0	1651	Pavlivka (Ukraine)	 Q4341611	697839	49.60864	38.70917
 הלמשטט	Helmstedt	8	1	exact	1	6830	Helmstedt (Germany)	Q486562	2906676	52.228055555556	11.010555555556
 קופנהגן	Copenhagen	7	1	exact	0	390	Copenhagen (Denmark)	Q1748	2618425	55.676111111111	12.568888888889
 פרנקר	Franeker	7	1	exact	0	372	Franeker (Netherlands)	Q41974	2755845	53.1875	5.54
@@ -133,14 +133,14 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 אמשטרדם		2	1	fold_heb	1	550	Amsterdam (Netherlands)	Q727	2759794	52.3727777777778	4.89361111111111
 פרג		2	1	exact	0	77812	Perg (Austria : Politischer Bezirk)	Q660530	NULL	48.272	14.683
 	Venice	2	1	exact	1	949	Venice (Italy)	Q641	3164603	45.439722222222	12.331944444444
-דנציג	Danzig	2	0		0						
+דנציג	Danzig	2	1	corrected	0	920	Gdańsk (Poland)	Q1792	3099434	54.3482907	18.6540233
 קושטא		2	1	corrected	0	533	Istanbul (Turkey)	Q406	745044	41.01	28.960277777
 קימבריג'	Cambridge	2	1	exact	1	438	Cambridge (England)	Q350	2653941	52.208055555556	0.1225
 הדרנהים	Heddernheim	2	1	exact	0	324	Heddernheim (Frankfurt am Main, Germany)	Q314062	2908403	50.165277777778	8.6472222222222
 הנובר	Hanover	2	1	corrected	0	979	Hannover (Germany)	Q1715	2910831	52.374444444444	9.7386111111111
 אויניון	Avignon	2	1	exact	1	8270	Avignon (France)	Q6397	3035681	43.948611111111	4.8083333333333
 זוליכאו	Sulechow	2	1	fold_rom	0	15566	Sulechów (Zielona Góra, Poland)	Q457865		52.083333333333	15.616666666667
-דירנפורט	Dyhernfurt	2	0		0						
+דירנפורט	Dyhernfurt	2	1	corrected	0	573	Brzeg Dolny (Poland)	Q995429	3102456	51.270833333333	16.720833333333
 לובלין		2	1	exact	1	174	Lublin (Poland)	Q37333	765876	51.25	22.566666666667
 לודווה	Lodeve	2	1	fold_rom	0	10207	Lodève (France)	Q198650	2997936	43.731666666667	3.3194444444444
 ליון	Lyon	2	1	exact	0	10071	Lyon (France)	Q456	2996944	45.758888888889	4.8413888888889
@@ -191,7 +191,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 	Thessaloniki	1	0		0						
 שטוטגרט	Stuttgart	1	1	exact	0	305	Stuttgart (Germany)	Q1022	2825297	48.7775	9.18
 קליוה	Cleves	1	1	corrected	0	72554	Kleve (North Rhine-Westphalia, Germany)	Q6842	NULL	51.79	6.14
-לינצ'פינג	Linkoeping	1	0		0						
+לינצ'פינג	Linkoeping	1	1	corrected	0	6457	Linköping (Sweden)	Q25413		58.409418037448	15.625656134134
 ביסטרוביץ	Bistrovits	1	1	exact	0	26523	Bistrowitz (Poland)			NULL	NULL
 בראונשויג	Brunswick	1	1	corrected	0	6796	Braunschweig (Germany)	Q2773		52.269166666667	10.521111111111
 זולקוה	Zolochiv	1	1	exact	1	1701	Zolochiv (Lʹvivsʹka oblastʹ, Ukraine)	Q623594	686896	49.807490888889	24.903061305556
