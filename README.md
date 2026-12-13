@@ -119,6 +119,13 @@ BHB has the German/Yiddish exonym (Dyhernfurth → Brzeg Dolny, Danzig → Gdań
 Poryck → Pavlivka). Excluding the 29 records that name no place (`S. l.`,
 `Russia-Poland`), the real ceiling is **99.7%**.
 
+Kima's *variant* table settles it: **38 of the 45 misses (1,851 records) resolve
+against spellings Kima already holds**, contributed by NLI/NILA. Only **2 places
+in the entire dataset** are absent from Kima in any form. So Hebrew-script
+toponyms are **not** this project's contribution to the gazetteer — that
+assumption was wrong, and [data/donations/](data/donations/README.md) records
+what little remains.
+
 **82.3% was a floor set by byte equality, not by Kima's coverage.** Full
 resolution table, with QIDs: [docs/place-match-residue.md](docs/place-match-residue.md).
 

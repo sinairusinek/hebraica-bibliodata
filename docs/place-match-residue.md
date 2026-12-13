@@ -60,11 +60,28 @@ None is a gap in Kima. Three causes:
 | Poryck | 8 | פבליבקה / Pavlivka (1651) | Q4341611 |
 | Linkoeping | 1 | לינקופינג / Linköping (6457) | Q25413 |
 
-These are the **donation candidates**: the historical Hebrew-script form is
-exactly what Kima lacks and what this project can contribute back.
+**These are NOT donation candidates.** Checking Kima's 150k-row *variant* table
+(not just place primaries) shows Kima already holds the Hebrew-script forms,
+including BHB's exact spellings — `דירנפורט`, `דנציג`, `פוריצק`, `שלוניקי` are all
+there, contributed by NLI/NILA (`SourceId` 2 and 4). BHB and Kima draw on the same
+cataloguing tradition.
+
+**38 of the 45 misses (1,851 of 1,903 records) resolve against variants Kima
+already holds** — so a plain variant lookup beats the folding above and is safer,
+since it needs no aggressive consonantal collapse. Only **2 places** in the whole
+dataset are absent from Kima in any form. See
+[data/donations/README.md](../data/donations/README.md).
 
 **(c) Not a place at all** — `S. l.` / `חסר מקום דפוס` (3) and `Russia-Poland`
 (26): 29 records, correctly unmatchable.
+
+## 3a. Prefer variant lookup to folding
+
+`fold_heb` is a candidate *generator*, not proof: it strips א/ה/ו/י and merges
+ש/ס, which also merges genuinely different names. Matching against Kima's existing
+variant strings resolves nearly the same records with no such risk. Treat `--fold`
+as a diagnostic for how much the gazetteer already covers, and use variants for
+production matching.
 
 ## 4. The ceiling
 
