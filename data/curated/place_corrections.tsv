@@ -1,0 +1,7 @@
+bhb_place_rom	bhb_place_heb	wrong_kima_id	wrong_kima_name	correct_kima_id	correct_kima_name	wikidata	n_records	reason
+Frankfort on the Oder	פרנקפורט דאודר	81164	Frankfurt an der Oder (Germany : Bezirk)	10341	Frankfurt an der Oder (Germany)	Q4024	229	admin_unit_not_town; Bezirk row has no coordinates
+Altona	אלטונה	85245	Altoona (Kan.)	82677	Hamburg-Altona (Hamburg, Germany)	Q1630	120	homograph_wrong_continent; Hebrew אלטונה hits Altoona Kansas first
+Halle	הלה	12450	Halle (Germany : Bezirk)	7281	Halle an der Saale (Germany)	Q2814	27	admin_unit_not_town; Bezirk row has no coordinates
+Breslau	ברסלאו	18843	Breslau (Ecclesiastical principality)	951	Wrocław (Poland)	Q1799	17	admin_unit_not_town; principality row carries US coordinates
+Hanover	הנובר	7852	Hanover (N.H.)	979	Hannover (Germany)	Q1715	2	homograph_wrong_continent
+Brunswick	בראונשויג	10090	Brunswick (Me.)	6796	Braunschweig (Germany)	Q2773	1	homograph_wrong_continent

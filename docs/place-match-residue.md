@@ -182,9 +182,33 @@ Two failure modes, neither caught by string comparison:
 
 **All 418 are recoverable** — every one has a correct Kima place under a different
 romanisation (`Breslau`→`Wrocław`, `Hanover`→`Hannover`). Nothing here needs
-donating. But a pipeline that trusts exact name matching will place 120 Altona
-imprints in Kansas, and `profile_places.py` will still report them as matched.
+donating.
 
-**Implication for the 82.3%:** it measures *string agreement*, not correctness.
-Precision needs the plausibility gate; `make_sample.py` now applies it and marks
-such rows `IMPLAUSIBLE_PLACE_MATCH` rather than emitting a false coordinate.
+### Fixed, not just flagged
+
+`data/curated/place_corrections.tsv` maps each wrong target to the right one.
+Both `profile_places.py` and `make_sample.py` load it and apply the override
+*before* the name lookup, so **396 of the 418 records now resolve to the correct
+town with a QID and real coordinates**:
+
+| was | now | QID | records |
+|---|---|---|--:|
+| Frankfurt a.d. Oder *Bezirk* (no coords) | Frankfurt an der Oder 10341 | Q4024 | 229 |
+| **Altoona, Kansas** | Hamburg-Altona 82677 | Q1630 | 120 |
+| Halle *Bezirk* (no coords) | Halle an der Saale 7281 | Q2814 | 27 |
+| Breslau principality (US coords) | Wrocław 951 | Q1799 | 17 |
+| **Hanover, New Hampshire** | Hannover 979 | Q1715 | 2 |
+| **Brunswick, Maine** | Braunschweig 6796 | Q2773 | 1 |
+
+Verified afterwards: no row in `places_probe.tsv` points at Kansas, Maine or New
+Hampshire, and the probe's QID count rises 187 → 189.
+
+**The 22 not fixed** are all `Mezhirov` (17 records) and singletons. Kima *has*
+the right Ukrainian place (88897 `מזירוב / Mezhirov`) but it carries **no QID and
+no coordinates**, so there is nothing to point at. This is the one place in the
+dataset where Kima's record is genuinely incomplete — a candidate for donating
+coordinates, not a name.
+
+**Implication for the 82.3%:** it measured *string agreement*, not correctness.
+Rows that still cannot be resolved are marked `IMPLAUSIBLE_PLACE_MATCH` and emit
+no coordinate, rather than a false one.

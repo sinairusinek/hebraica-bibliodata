@@ -31,6 +31,7 @@ csv.field_size_limit(sys.maxsize)
 ROOT = Path(__file__).resolve().parents[1]
 BHB = ROOT / "data" / "raw" / "bhb_new_le1800.jsonl.gz"
 KIMA = Path.home() / "Documents/GitHub/Kimatch/20250126KimaPlacesCSVx.csv"
+CORR = ROOT / "data" / "curated" / "place_corrections.tsv"
 
 LATIN = re.compile(r"[A-Za-z]")
 
@@ -86,10 +87,26 @@ def bhb_places(path):
     return pairs
 
 
+def corrections():
+    """Curated overrides where exact name match picks the wrong Kima place.
+
+    396 records are affected: Altona -> Altoona KANSAS, Breslau -> an
+    ecclesiastical principality with US coordinates, Frankfurt/Halle -> a Bezirk
+    with no coordinates at all. See docs/place-match-residue.md §8.
+    """
+    if not CORR.exists():
+        return {}
+    with open(CORR, encoding="utf-8") as fh:
+        return {r["bhb_place_rom"]: r["correct_kima_id"]
+                for r in csv.DictReader(fh, delimiter="\t")}
+
+
 def kima_index(path):
     rom, heb = defaultdict(list), defaultdict(list)
     frm, fhb = defaultdict(list), defaultdict(list)
+    rom["__by_id__"] = {}
     for row in csv.DictReader(open(path, encoding="utf-8")):
+        rom["__by_id__"][row["id"]] = row
         if row.get("primary_rom_full"):
             rom[base(row["primary_rom_full"])].append(row)
             frm[fold_rom(row["primary_rom_full"])].append(row)
@@ -111,12 +128,17 @@ def main():
 
     pairs = bhb_places(BHB)
     krom, kheb, kfrom, kfheb = kima_index(KIMA)
+    by_id = krom.pop("__by_id__")
+    fix = corrections()
 
     rows, hit, qid, recs_hit, recs = [], 0, 0, 0, 0
     for (h, l), ct in pairs.most_common():
         recs += ct
-        m = krom.get(base(l)) or kheb.get(base(h))
-        how = "exact" if m else ""
+        if l in fix and fix[l] in by_id:
+            m, how = [by_id[fix[l]]], "corrected"
+        else:
+            m = krom.get(base(l)) or kheb.get(base(h))
+            how = "exact" if m else ""
         if not m and a.fold:
             m = kfrom.get(fold_rom(l))
             how = "fold_rom" if m else how
@@ -138,7 +160,9 @@ def main():
             "lat": k.get("lat", ""), "lon": k.get("lon", ""),
         })
 
+    ncorr = sum(r["n_records"] for r in rows if r["how"] == "corrected")
     print(f"distinct place pairs : {len(pairs)}")
+    print(f"curated corrections  : {sum(1 for r in rows if r['how']=='corrected')} places, {ncorr} records")
     print(f"exact name match     : {hit}/{len(pairs)}  ({qid} carry a WikiData QID)")
     print(f"record coverage      : {recs_hit}/{recs} = {100*recs_hit/recs:.1f}%")
     print(f"\nunmatched, by records affected (-> kimatch cascade):")

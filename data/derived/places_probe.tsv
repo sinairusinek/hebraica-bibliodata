@@ -11,7 +11,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 ברלין	Berlin	303	1	exact	1	578	Berlin (Germany)	Q64	2950159	52.516666666667	13.383333333333
 קרקוב	Cracow	286	1	exact	1	489	Krakow (Poland)	Q31487	3094802	50.061388888889	19.937222222222
 פרנקפורט דמין	Frankfort on the Main	230	1	fold_heb	0	422	Frankfurt am Main (Germany)	Q1794	2925533	50.1105555555556	8.68222222222222
-פרנקפורט דאודר	Frankfort on the Oder	229	1	exact	0	81164	Frankfurt an der Oder (Germany : Bezirk)	141897269	NULL	NULL	NULL
+פרנקפורט דאודר	Frankfort on the Oder	229	1	corrected	0	10341	Frankfurt an der Oder (Germany)	Q4024		52.3420833333333	14.5516666666667
 זולצבך	Sulzbach	228	0		0						
 דירנפורט	Dyhernfurth	196	0		0						
 לובלין	Lublin	165	1	exact	1	174	Lublin (Poland)	Q37333	765876	51.25	22.566666666667
@@ -19,7 +19,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 לבוב	Lvov	141	1	exact	1	166	Lʹviv (Ukraine)	Q36036	702550	49.8425	24.0322222222222
 בזל	Basel	126	1	exact	1	521	Basel (Switzerland)	Q78	2661604	47.560555555556	7.5905555555556
 אופנבך	Offenbach	122	0		0						
-אלטונה	Altona	120	1	exact	1	85245	Altoona (Kan.)	Q2050506	NULL	37.52667	-95.66167
+אלטונה	Altona	120	1	corrected	0	82677	Hamburg-Altona (Hamburg, Germany)	Q1630	NULL	53.55	9.9333
 וינה	Vienna	116	1	exact	1	945	Vienna (Austria)	Q1741	2761369	48.2083333333333	16.3725
 לונדון	London	110	1	exact	1	688	London (England)	Q84	2643743	51.507222222222	-0.1275
 המבורג	Hamburg	86	1	exact	0	994	Hamburg (Germany)	Q1055	2911298	53.55	10
@@ -48,7 +48,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 פירנצה	Florence	30	1	exact	1	411	Florence (Italy)	Q2044	3176959	43.771388888889	11.254166666667
 ונדסבק	Wandsbeck	29	0		0						
 גרמניה	Germany	29	1	exact	1	9524	Germany (West)	Q713750	2921044	50.733888888889	7.0997222222222
-הלה	Halle	27	1	exact	0	12450	Halle (Germany : Bezirk)			NULL	NULL
+הלה	Halle	27	1	corrected	0	7281	Halle an der Saale (Germany)	Q2814		51.4827777777778	11.9697222222222
 רוסיה-פולין	Russia-Poland	26	0		0						
 נפולי	Naples	26	1	exact	1	673	Naples (Italy)	Q2634	3172394	40.8358333333333	14.2486111111111
 ורונה	Verona	25	1	exact	1	950	Verona (Italy)	Q2028	3164527	45.438158333	10.993741666
@@ -65,7 +65,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 אלטדורף	Altdorf	18	1	exact	1	6499	Altdorf (Nürnberger Land, Germany)	Q435295		49.3875	11.356944444444
 מזירוב	Mezhirov	17	1	exact	0	88897	Mezhirov (Ukriane)	NULL	NULL	NULL	NULL
 ורשה	Warsaw	17	1	exact	1	953	Warsaw (Poland)	Q270	756135	52.23	21.0111111111111
-ברסלאו	Breslau	17	1	exact	1	18843	Breslau (Ecclesiastical principality)		5181561	41.23342	-75.93464
+ברסלאו	Breslau	17	1	corrected	0	951	Wrocław (Poland)	Q1799	3081368	51.11	17.0325
 פדובה	Padua	17	1	exact	1	83	Padua (Italy)	Q617	3171728	45.406388888889	11.877777777778
 דסאו	Dessau	16	1	exact	1	973	Dessau (Germany)	Q487070	2937959	51.834166666667	12.246111111111
 נירנברג	Nuernberg	15	1	exact	0	10	Nuremberg (Germany)	Q2090	2861650	49.4538888888889	11.0775
@@ -137,7 +137,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 קושטא		2	1	fold_heb	1	8934	Key West (Fla.)	Q485186	4160813	24.559722222222	-81.783611111111
 קימבריג'	Cambridge	2	1	exact	1	438	Cambridge (England)	Q350	2653941	52.208055555556	0.1225
 הדרנהים	Heddernheim	2	1	exact	0	324	Heddernheim (Frankfurt am Main, Germany)	Q314062	2908403	50.165277777778	8.6472222222222
-הנובר	Hanover	2	1	exact	1	7852	Hanover (N.H.)	Q131908	3490145	43.7	-72.2833333333333
+הנובר	Hanover	2	1	corrected	0	979	Hannover (Germany)	Q1715	2910831	52.374444444444	9.7386111111111
 אויניון	Avignon	2	1	exact	1	8270	Avignon (France)	Q6397	3035681	43.948611111111	4.8083333333333
 זוליכאו	Sulechow	2	1	fold_rom	0	15566	Sulechów (Zielona Góra, Poland)	Q457865		52.083333333333	15.616666666667
 דירנפורט	Dyhernfurt	2	0		0						
@@ -193,7 +193,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 קליוה	Cleves	1	1	fold_heb	1	1266	Hekla (Iceland)	Q184975	2630594	63.9922222222222	-19.6658333333333
 לינצ'פינג	Linkoeping	1	0		0						
 ביסטרוביץ	Bistrovits	1	1	exact	0	26523	Bistrowitz (Poland)			NULL	NULL
-בראונשויג	Brunswick	1	1	exact	1	10090	Brunswick (Me.)	Q518466	6224549	43.910833333333	-69.963055555556
+בראונשויג	Brunswick	1	1	corrected	0	6796	Braunschweig (Germany)	Q2773		52.269166666667	10.521111111111
 זולקוה	Zolochiv	1	1	exact	1	1701	Zolochiv (Lʹvivsʹka oblastʹ, Ukraine)	Q623594	686896	49.807490888889	24.903061305556
 ציריך	Zurich	1	1	exact	1	434	Zurich (Switzerland)	Q72	2657896	47.3744444444444	8.54111111111111
 נפולי		1	1	fold_heb	1	673	Naples (Italy)	Q2634	3172394	40.8358333333333	14.2486111111111

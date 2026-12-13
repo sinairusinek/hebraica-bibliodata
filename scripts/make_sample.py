@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BHB = ROOT / "data" / "raw" / "bhb_new_le1800.jsonl.gz"
 KIMA = Path.home() / "Documents/GitHub/Kimatch/20250126KimaPlacesCSVx.csv"
 FALSE = ROOT / "data" / "derived" / "false_imprints.tsv"
+CORR = ROOT / "data" / "curated" / "place_corrections.tsv"
 LATIN = re.compile(r"[A-Za-z]")
 
 # Kima targets outside a plausible box for a pre-1800 Hebrew press are matching
@@ -41,6 +42,19 @@ def plausible(k):
     except (TypeError, ValueError):
         return False
     return LAT_MIN <= la <= LAT_MAX and LON_MIN <= lo <= LON_MAX
+
+
+def corrections():
+    """bhb romanised place -> the right Kima id, where exact match picks a wrong one.
+
+    Exact name matching sends Altona to Altoona, KANSAS and Breslau to an
+    ecclesiastical principality carrying US coordinates. These are curated
+    overrides, applied before the name lookup. See docs/place-match-residue.md §8.
+    """
+    if not CORR.exists():
+        return {}
+    with open(CORR, encoding="utf-8") as fh:
+        return {r["bhb_place_rom"]: r for r in csv.DictReader(fh, delimiter="\t")}
 
 
 def false_imprints():
@@ -75,9 +89,11 @@ def main():
     a = ap.parse_args()
 
     bad = false_imprints()
+    fix = corrections()
 
-    krom, kheb = defaultdict(list), defaultdict(list)
+    krom, kheb, by_id = defaultdict(list), defaultdict(list), {}
     for row in csv.DictReader(open(KIMA, encoding="utf-8")):
+        by_id[row["id"]] = row
         if row.get("primary_rom_full"):
             krom[base(row["primary_rom_full"])].append(row)
         if row.get("primary_heb_full"):
@@ -97,11 +113,17 @@ def main():
                 for c, v in f["subfields"] if c == "a" and v.strip()]
         heb = next((v for v in n951 if not LATIN.search(v)), "")
         rom = next((v for v in n951 if LATIN.search(v)), "")
-        cands = krom.get(base(rom)) or kheb.get(base(heb)) or []
-        ok = [c for c in cands if plausible(c)]
-        k = ok[0] if ok else {}
-        # a name hit outside the box is a false positive, not a location
-        suspect_place = bool(cands) and not ok
+        corrected = ""
+        if rom in fix:
+            k = by_id.get(fix[rom]["correct_kima_id"], {})
+            suspect_place = not k
+            corrected = f"CORRECTED from {fix[rom]['wrong_kima_name']}"
+        else:
+            cands = krom.get(base(rom)) or kheb.get(base(heb)) or []
+            ok = [c for c in cands if plausible(c)]
+            k = ok[0] if ok else {}
+            # a name hit outside the box is a false positive, not a location
+            suspect_place = bool(cands) and not ok
 
         rows.append({
             "bhb_id": rec.get("bhb_id", ""),
@@ -123,6 +145,7 @@ def main():
             "imprint_suspect": ("FALSE_IMPRINT: " + bad[rec["marc"]["controlfields"]["001"]][:120])
                                if rec["marc"]["controlfields"].get("001") in bad
                                else ("IMPLAUSIBLE_PLACE_MATCH" if suspect_place else ""),
+            "place_note": corrected,
         })
 
     out = ROOT / a.out
@@ -134,7 +157,8 @@ def main():
     linked = sum(1 for r in rows if r["wikidata_id"])
     flagged = sum(1 for r in rows if r["imprint_suspect"])
     print(f"wrote {len(rows)} rows -> {out}  ({linked} with a Wikidata QID)")
-    print(f"imprint_suspect flagged: {flagged}")
+    fixed = sum(1 for r in rows if r["place_note"])
+    print(f"imprint_suspect flagged: {flagged}   place corrections applied: {fixed}")
     for r in rows:
         if r["imprint_suspect"]:
             print(f"  {r['bhb_id']}  {r['place_normalised_rom']:22} {r['imprint_suspect'][:70]}")
