@@ -204,9 +204,12 @@ Done: source data assembled, place profiling, Kima probe, target schema identifi
 Open:
 
 1. Extract **printer/publisher** from `260` — honouring the `$f` → `$b` trap.
-2. Run the kimatch cascade over the 45 unmatched pairs.
-3. Bridge ULI `doc_number` ↔ Alma MMS ↔ `bhb_id` to reuse the existing DiJeSt
-   BHB–Kima sheets rather than rematching.
+2. Run the kimatch cascade over the 11 still-unmatched pairs (was 45; folding and
+   variant lookup resolved the rest — see [docs/place-match-residue.md](docs/place-match-residue.md)).
+3. ~~Bridge ULI `doc_number` ↔ Alma MMS ↔ `bhb_id`~~ — **done** (`scripts/build_bridge.py`,
+   8,469 of 10,774 records, 78.6%; the key is derivable from the MMS id, so no
+   lookup is needed — the old ULI Aleph endpoint is dead). Whether this actually
+   saves rematching is still open: the DiJeSt sheet is the matched subset only.
 4. **Define "Central Europe."** BHB's largest imprint places are Venice, Amsterdam,
    Istanbul and Thessaloniki — a Jewish print geography that does not respect the
    Action's boundaries. Whether to filter to the Action's remit or carry the whole
