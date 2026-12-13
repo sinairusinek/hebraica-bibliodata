@@ -23,6 +23,7 @@ import gzip
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -37,6 +38,36 @@ LATIN = re.compile(r"[A-Za-z]")
 def base(s):
     """Kima primaries carry a country gloss: 'Vercelli (Italy)' -> 'vercelli'."""
     return re.sub(r"\s*\(.*?\)\s*", "", s or "").strip().lower()
+
+
+def fold_rom(s):
+    """Drop diacritics and non-alphanumerics: 'Thessalonikē' -> 'thessaloniki'.
+
+    12.8% of Kima places (6,146) carry diacritics in primary_rom_full (ALA-LC),
+    so byte equality cannot reach them. See docs/place-match-residue.md.
+    """
+    s = "".join(c for c in unicodedata.normalize("NFD", base(s))
+                if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+FINALS = {"\u05da": "\u05db", "\u05dd": "\u05de", "\u05df": "\u05e0",
+          "\u05e3": "\u05e4", "\u05e5": "\u05e6"}
+
+
+def fold_heb(s):
+    """Consonantal skeleton: strip matres lectionis and normalise finals.
+
+    BHB and Kima differ mainly in the optional vowel letters alef/he/vav/yod
+    and in shin~samekh (שלוניקי ~ סלוניקי). Dropping them matches 25 more
+    places. AGGRESSIVE: use only as a candidate generator, never as proof --
+    it will also merge genuinely different names, so hits need checking.
+    """
+    s = re.sub(r"[^\u05d0-\u05ea]", "", base(s))
+    s = "".join(FINALS.get(c, c) for c in s)
+    for a, b in (("\u05e9", "\u05e1"), ("\u05d8", "\u05ea")):
+        s = s.replace(a, b)
+    return re.sub(r"[\u05d0\u05d4\u05d5\u05d9]", "", s)
 
 
 def bhb_places(path):
@@ -57,26 +88,41 @@ def bhb_places(path):
 
 def kima_index(path):
     rom, heb = defaultdict(list), defaultdict(list)
+    frm, fhb = defaultdict(list), defaultdict(list)
     for row in csv.DictReader(open(path, encoding="utf-8")):
         if row.get("primary_rom_full"):
             rom[base(row["primary_rom_full"])].append(row)
+            frm[fold_rom(row["primary_rom_full"])].append(row)
         if row.get("primary_heb_full"):
             heb[base(row["primary_heb_full"])].append(row)
-    return rom, heb
+            k = fold_heb(row["primary_heb_full"])
+            if k:
+                fhb[k].append(row)
+    return rom, heb, frm, fhb
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", "--out", default=None)
+    ap.add_argument("--fold", action="store_true",
+                    help="also try diacritic-folded romanised and consonantal "
+                         "Hebrew keys (82.3%% -> 94.3%%); marks how each matched")
     a = ap.parse_args()
 
     pairs = bhb_places(BHB)
-    krom, kheb = kima_index(KIMA)
+    krom, kheb, kfrom, kfheb = kima_index(KIMA)
 
     rows, hit, qid, recs_hit, recs = [], 0, 0, 0, 0
     for (h, l), ct in pairs.most_common():
         recs += ct
         m = krom.get(base(l)) or kheb.get(base(h))
+        how = "exact" if m else ""
+        if not m and a.fold:
+            m = kfrom.get(fold_rom(l))
+            how = "fold_rom" if m else how
+            if not m and fold_heb(h):
+                m = kfheb.get(fold_heb(h))
+                how = "fold_heb" if m else how
         k = m[0] if m else {}
         if m:
             hit += 1
@@ -85,7 +131,8 @@ def main():
                 qid += 1
         rows.append({
             "bhb_place_heb": h, "bhb_place_rom": l, "n_records": ct,
-            "matched": int(bool(m)), "ambiguous": int(len(m) > 1) if m else 0,
+            "matched": int(bool(m)), "how": how,
+            "ambiguous": int(len(m) > 1) if m else 0,
             "kima_id": k.get("id", ""), "kima_rom": k.get("primary_rom_full", ""),
             "wikidata": k.get("WikiData_Id", ""), "geonames": k.get("Geoname_ID", ""),
             "lat": k.get("lat", ""), "lon": k.get("lon", ""),

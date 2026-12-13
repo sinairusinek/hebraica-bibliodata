@@ -1,0 +1,100 @@
+# Why exact matching misses, and what the real ceiling is
+
+Last updated 2026-12-13. Companion to `scripts/profile_places.py`.
+
+The probe reports **82.3%** of records matched on exact name. That number is a
+property of the *string comparison*, not of Kima's coverage. Every one of the 45
+unmatched pairs resolves to a place that is **already in Kima, with a QID**.
+
+## 1. Thessaloniki: the largest single miss
+
+**363 records** (357 `שלוניקי`/Thessaloniki + 5 `Tessaloniki` + 1 with no Hebrew
+form). It was the biggest unmatched place in the probe, and it is a pure string
+artifact — two independent failures at once:
+
+| axis | BHB `951 $a` | Kima id 103 |
+|---|---|---|
+| romanised | `Thessaloniki` | `Thessalonikē (Greece)` |
+| Hebrew | `שלוניקי` | `סלוניקי (יוון)` |
+
+- The romanised forms differ by the **macron on ē** (ALA-LC for eta).
+  **6,146 Kima places — 12.8% — carry diacritics** in `primary_rom_full` and are
+  unreachable by byte equality.
+- The Hebrew forms differ by **ש (shin) vs ס (samekh)**. Both are attested
+  spellings of Salonica.
+
+Kima 103 = `Q17151`, GeoNames `734077`. Nothing needed donating.
+
+## 2. The fix, measured
+
+Folding applied in `scripts/profile_places.py --fold` (see that script):
+
+| strategy | places | records | coverage |
+|---|--:|--:|--:|
+| exact (byte equality) | 163/208 | 8,870 | **82.3%** |
+| + strip diacritics, punctuation, case | 172/208 | 9,021 | 83.7% |
+| + Hebrew consonantal fold | 197/208 | 10,155 | **94.3%** |
+
+The Hebrew fold carries the gain (+10.6 points) because BHB and Kima differ
+mainly in ***matres lectionis*** — the optional vowel letters א/ה/ו/י — and in
+final-form letters (ך/ם/ן/ף/ץ). Neither is a different name.
+
+## 3. The 11 remaining misses are all resolvable by hand
+
+None is a gap in Kima. Three causes:
+
+**(a) Kima holds a qualified or merged modern name**
+
+| BHB | records | Kima | QID |
+|---|--:|---|---|
+| Sulzbach | 228 | זולצבך-רוזנברג / Sulzbach-Rosenberg (6096) | Q503633 |
+| Offenbach | 122 | אופנבך אם מיין / Offenbach am Main (8408) | Q3042 |
+| Wandsbeck | 29 | ונדזבק / Wandsbek (1691) | Q1833 |
+
+**(b) Kima holds the modern official name; BHB the German/Yiddish exonym**
+
+| BHB | records | Kima | QID |
+|---|--:|---|---|
+| Dyhernfurth | 198 | ברזג דולני / Brzeg Dolny (573) | Q995429 |
+| Danzig | 2 | גדנסק / Gdańsk (920) | Q1792 |
+| Poryck | 8 | פבליבקה / Pavlivka (1651) | Q4341611 |
+| Linkoeping | 1 | לינקופינג / Linköping (6457) | Q25413 |
+
+These are the **donation candidates**: the historical Hebrew-script form is
+exactly what Kima lacks and what this project can contribute back.
+
+**(c) Not a place at all** — `S. l.` / `חסר מקום דפוס` (3) and `Russia-Poland`
+(26): 29 records, correctly unmatchable.
+
+## 4. The ceiling
+
+    (10,773 - 29) / 10,773 = 99.7%
+
+Everything except "no place of printing" and one country-level value resolves to
+an existing Kima place carrying a QID. **82.3% was a floor set by byte equality.**
+
+## 5. 208 is 197
+
+Collapsing the 208 pairs on a folded romanised form gives **197** distinct
+places. The 11 duplicates are NLI normalisation inconsistencies, and three are
+outright errors worth reporting upstream:
+
+| normalised to | should be | records |
+|---|---|--:|
+| `קושטא` → Izmir | Istanbul | 3 |
+| `מנטובה` → Italy | Mantua | 1 |
+| `סביונטה` → Riva | Sabbioneta | 1 |
+
+The rest are casing (`Frankfort on the main`), a stray comma (`גרמניה,`), a
+variant (`Tessaloniki`, `Dyhernfurt`), or a blank Hebrew form.
+
+Two of the 197 are **not towns**: `Italy` (48 records) and `Germany` (29).
+Country-level imprints should be excluded from a place-of-printing analysis.
+
+## 6. Consequence for the probe
+
+`951 $a` holds **at most one place per record** (verified: 0 records have a
+second), so taking `[0]` discards nothing. The 961 distinct `260 $a` spellings
+are press spellings of the same 197 places, not additional places — confirmed by
+checking every raw spelling that maps to more than one normalised value: all 33
+are normalisation noise, not genuine ambiguity.

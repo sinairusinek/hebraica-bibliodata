@@ -1,0 +1,36 @@
+code	name	kind	n_any	n_primary	pct_any
+heb	Hebrew	MARC (Jewish)	10645	10437	98.80
+yid	Yiddish	MARC (Jewish)	841	122	7.81
+lat	Latin	MARC (other)	359	48	3.33
+lad	Ladino (Judeo-Spanish)	MARC (Jewish)	292	85	2.71
+ger	German	MARC (other)	173	8	1.61
+arc	Aramaic	MARC (other)	147	15	1.36
+ita	Italian	MARC (other)	96	15	0.89
+grc	?	MARC (other)	52	3	0.48
+jit	Judeo-Italian	BHB local (Hebrew letters)	48	13	0.45
+spa	Spanish	MARC (other)	41	3	0.38
+eng	English	MARC (other)	34	3	0.32
+syr	?	MARC (other)	18	7	0.17
+por	Portuguese	MARC (other)	14	0	0.13
+dut	Dutch	MARC (other)	11	1	0.10
+fre	French	MARC (other)	8	1	0.07
+jrb	Judeo-Arabic	MARC (Jewish)	8	1	0.07
+ara	Arabic	MARC (other)	6	0	0.06
+sam	?	MARC (other)	5	0	0.05
+eth	?	MARC (other)	3	0	0.03
+per	?	MARC (other)	2	0	0.02
+jgk	Judeo-Greek (Yevanic)	BHB local (Hebrew letters)	2	0	0.02
+dan	?	MARC (other)	2	0	0.02
+kar	?	MARC (other)	1	0	0.01
+slv	?	MARC (other)	1	0	0.01
+gem	?	MARC (other)	1	0	0.01
+gre	Greek	MARC (other)	1	0	0.01
+jpr	Judeo-Persian	MARC (Jewish)	1	0	0.01
+geb	?	MARC (other)	1	0	0.01
+hpv	Judeo-Provencal	BHB local (Hebrew letters)	1	1	0.01
+pro	?	MARC (other)	1	0	0.01
+swe	?	MARC (other)	1	0	0.01
+hta	?	MARC (other)	1	1	0.01
+pol	Polish	MARC (other)	1	0	0.01
+cze	Czech	MARC (other)	1	0	0.01
+fra	?	MARC (other)	1	0	0.01
