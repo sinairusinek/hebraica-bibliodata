@@ -98,3 +98,48 @@ mislabels `heb|ghb` as Judeo-Arabic; it is German in Hebrew letters.
 4. Rematch the remainder with `kimatch`, carrying Kima's `WikiData_Id`.
 5. Filter to Central Europe and shape the export to the PCPS-CE data model
    (which we have not yet seen — ask the organisers for the schema).
+
+---
+
+## Addendum (2026-12-13): the ULI ↔ Alma ↔ bhb_id bridge is built
+
+Item 2 of "what is genuinely still to do" is **done**, and it needed no network
+access. `scripts/build_bridge.py` → `data/curated/id_bridge.tsv`.
+
+**The key is derivable, not lookup-based.** NLI's Alma records keep the legacy
+Aleph number in MARC `035 $a` as `(IsJJNL)<9 digits>NNL01-Aleph`, and those nine
+digits are the middle of the MMS id:
+
+```
+99 <9-digit Aleph/ULI doc_number> 0205171
+   990018499160205171  ->  001849916
+```
+
+Verified against NLI's own `035` for both records fetched from the keyless IIIF
+endpoint. That matters because **the old ULI Aleph endpoint is dead** —
+`uli.nli.org.il/F?...local_base=MBI01` returns **HTTP 404** (confirmed again
+today), so no lookup route exists; only derivation.
+
+**Coverage:**
+
+| | records |
+|---|--:|
+| total pre-1800 | 10,774 |
+| carry `bhb_id` + BHB's own Alma id | 10,774 (100%) |
+| carry an NLI catalogue MMS id | 8,862 |
+| → **ULI doc_number derived** | **8,469 (78.6%)** |
+| → Alma-native MMS (`997…5171`), never had an Aleph number | 393 |
+| no NLI record at all | 1,912 |
+
+**Two caveats for whoever does the join:**
+
+1. **Many-to-one.** 8,469 rows share only 8,271 distinct doc_numbers: 175
+   doc_numbers belong to 2+ BHB records (multi-volume sets, or editions BHB
+   separates and NLI merges). Deduplicate before joining or the join fans out.
+2. The 393 Alma-native records are **not** a derivation failure — they never had
+   an Aleph doc_number, so no bridge to DiJeSt can exist for them.
+
+So up to 78.6% of the pre-1800 slice can in principle reuse the DiJeSt Kima
+links instead of being rematched. How much that actually saves is still unknown:
+the DiJeSt sheet is the *matched subset* only (limit 1 above), and we have not
+yet cut its pre-1800 rows to see the overlap.
