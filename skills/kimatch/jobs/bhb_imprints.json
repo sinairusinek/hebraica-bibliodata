@@ -1,0 +1,20 @@
+{
+  "_comment": "BHB pre-1800 imprint places (MARC 951 $a, Hebrew + romanised) -> Kima. Input is produced by scripts/profile_places.py -o data/derived/places_probe.tsv; run the cascade over the rows where matched=0.",
+  "input_file": "data/derived/places_probe.tsv",
+  "format": "tsv",
+  "kima_places_csv": "~/Documents/GitHub/Kimatch/20250126KimaPlacesCSVx.csv",
+  "kima_variants_tsv": "~/Documents/GitHub/Kimatch/Kima-Variants-20250929.tsv",
+  "script": "auto",
+  "language": "yiddish",
+  "_language_note": "Beider-Morse Ashkenazi setting. BHB romanisations are cataloguer transliterations of Hebrew-script forms (Fuerth, Zholkva, Dyhernfurth), so Ashkenazi phonetics fit better than German or Polish.",
+  "fields": {
+    "id": "bhb_place_rom",
+    "names": ["bhb_place_heb", "bhb_place_rom"],
+    "name_scripts": {
+      "bhb_place_heb": "hebrew",
+      "bhb_place_rom": "latin"
+    },
+    "wikidata": "wikidata"
+  },
+  "_no_hierarchy": "BHB 951 carries a bare settlement name with no country field, so parent-first disambiguation is unavailable. Compensate with the geographic-plausibility check in the skill (Central Europe + the known Hebrew printing centres) before confirming."
+}

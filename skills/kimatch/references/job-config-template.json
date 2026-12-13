@@ -1,0 +1,41 @@
+{
+  "input_file": "path/to/your_dataset.tsv",
+  "format": "auto",
+  "kima_places_csv": "/Users/sinairusinek/Documents/GitHub/Kimatch/20250126KimaPlacesCSVx.csv",
+  "kima_variants_tsv": "/Users/sinairusinek/Documents/GitHub/Kimatch/Kima-Variants-20250929.tsv",
+
+  "script": "auto",
+  "language": "",
+
+  "fields": {
+    "id": "local_id",
+    "names": ["name_primary", "name_romanized"],
+    "name_scripts": { "name_primary": "hebrew", "name_romanized": "latin" },
+    "name_languages": { "name_primary": "yiddish" },
+    "lat": "latitude",
+    "lon": "longitude",
+    "wikidata": "wikidata_qid",
+    "kima_id": "existing_kima_id"
+  },
+
+  "hierarchy": [
+    { "level": "country", "field": "country" },
+    { "level": "province", "field": "province" },
+    { "level": "settlement", "field": "name_primary", "target": true }
+  ],
+
+  "thresholds": { "fuzzy": 0.6, "phonetic": 0.55 },
+
+  "donate": {
+    "source": "Your dataset / edition name",
+    "variant_from": ["name_primary"],
+    "external_ids": { "wikidata": "wikidata_qid", "geonames": "geonames_id" },
+    "attestation": {
+      "name_in_text": "name_primary",
+      "language": "yi",
+      "url": "source_url",
+      "date_start": "year_start",
+      "date_end": "year_end"
+    }
+  }
+}
