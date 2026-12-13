@@ -5,7 +5,7 @@ Prague	פרג	594	638	Prague (Czech Republic)	Q1085	1	3067696	3067696	agree	0.0
 Mantua	מנטובה	518	1627	Mantua (Italy)	Q6247	1	3174051	6541855	disagree_same_place	0.0	
 Istanbul	קושטא	470	533	Istanbul (Turkey)	Q406	1	745044	745044;745042	corroborated_of_several	0.0	
 Zholkva	זולקוה	432	1703	Z︠H︡ovkva (Ukraine)	Q864836	1	687093	687093	agree	0.0	
-Fuerth	פירט	406	124	Porat (Israel)	Q2776285	1	293908	293908	agree	0.0	
+Fuerth	פירט	406	167	Fürth (Germany)	Q3075	1	3220801	2923544;6556831	ambiguous_wikidata	0.0	ours_unlisted_by_wikidata
 Livorno	ליוורנו	387	132	Livorno (Italy)	Q6761	1	3174659	6540122	disagree_same_place	0.0	
 Thessaloniki	שלוניקי	357	103	Thessalonikē (Greece)	Q17151	1	734077	734077	agree	0.0	
 Berlin	ברלין	303	578	Berlin (Germany)	Q64	1	2950159	2950159;2950157;6547383;6547539	corroborated_of_several	0.0	
@@ -97,12 +97,12 @@ Cologne	קלן	6	437	Cologne (Germany)	Q365	1	2886242	2886242;6553049;3247451	co
 Lisbon	ליסבון	6	136	Lisbon (Portugal)	Q597	1	2267057	2267057	agree	0.0	
 Strasbourg	סטרזבור	6	1742	Strasbourg (France)	Q6602	1	2973783	2973783	agree	1.3	
 Thiengen	טינגן	6	76200	Waldshut-Tiengen (Germany)	Q505433	1		6558152	derived	0.0	
-Koethen	קיטן	5	384	Kutno (Poland)	Q202160	1	3094170	3094170	agree	0.0	
+Koethen	קיטן	5	490	Köthen (Germany)	Q1796771	1	2885237	6551219	disagree_same_place	0.0	
 Safed	צפת	5	377	Tsefat (Israel)	Q188336	1	293100	293100	agree	0.0	
 Tessaloniki	שלוניקי	5	103	Thessalonikē (Greece)	Q17151	1	734077	734077	agree	0.0	
 	זולקוה	4	1703	Z︠H︡ovkva (Ukraine)	Q864836	1	687093	687093	agree	0.0	
 	שלוניקי	4	103	Thessalonikē (Greece)	Q17151	1	734077	734077	agree	0.0	
-Adrianople	אדריאנופולי	4	86585	Dronfield (England)	Q2499345	1		2650967;7294862	ambiguous_wikidata	0.0	
+Adrianople	אדריאנופולי	4	736	Edirne (Turkey)	Q43387	1	747712	747712	agree	0.0	
 Barco	ברקו	4	26730	Barco (Italy)		0	8011175		no_qid		
 Chufut Kale	קלה	4	18962	Chufut-Kale (Ukraine)	Q1017178	1			absent_in_wikidata	0.0	
 Freiburg im Breisgau	פריבורג	4	685	Freiburg im Breisgau (Germany)	Q2833	1	2925177	2925177	agree	0.0	
@@ -176,7 +176,7 @@ Ichenhausen	איכנהאוזן	1	337	Ichenhausen (Germany)	Q503202	1	2896776	655
 Italy	מנטובה	1	6258	Italy	Q38	1		3175395	derived	0.0	
 Kassel	קסל	1	8873	Kassel (Germany)	Q2865	1	2892518	3220995;2892518	corroborated_of_several	0.0	
 Kiel	קיל	1	7509	Kiel (Germany)	Q1707	1		2891122;6559052	ambiguous_wikidata	0.0	
-Kopyl	קופיל	1	6069	Cappel (Lower Saxony, Germany)	Q31928448	1		2940322	derived	0.0	
+Kopyl	קופיל	1	22494	Kapyl (Belarus)	Q200950	1	626956	626956	agree	0.0	
 Laszczow	לשצ'וב	1	1681	Laszczow (Poland)	Q2167485	1	766692	766692	agree	0.5	
 Linkoeping	לינצ'פינג	1	6457	Linköping (Sweden)	Q25413	1		2694762	derived	0.0	
 Louvain	לובן	1	176	Louvain (Belgium)	Q118958	1	3093040	2792483	disagree_same_place	0.0	

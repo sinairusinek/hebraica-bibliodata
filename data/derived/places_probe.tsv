@@ -5,7 +5,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 מנטובה	Mantua	518	1	exact	1	1627	Mantua (Italy)	Q6247	3174051	45.156388888889	10.791111111111
 קושטא	Istanbul	470	1	corrected	0	533	Istanbul (Turkey)	Q406	745044	41.01	28.960277777
 זולקוה	Zholkva	432	1	exact	0	1703	Z︠H︡ovkva (Ukraine)	Q864836	687093	50.066666666667	23.966666666667
-פירט	Fuerth	406	1	fold_heb	1	124	Porat (Israel)	Q2776285	293908	32.2779	34.9489
+פירט	Fuerth	406	1	corrected	0	167	Fürth (Germany)	Q3075	3220801	49.478333333333	10.990277777778
 ליוורנו	Livorno	387	1	exact	1	132	Livorno (Italy)	Q6761	3174659	43.55	10.316666666
 שלוניקי	Thessaloniki	357	1	fold_heb	1	103	Thessalonikē (Greece)	Q17151	734077	40.6402777777778	22.9355555555556
 ברלין	Berlin	303	1	exact	1	578	Berlin (Germany)	Q64	2950159	52.516666666667	13.383333333333
@@ -99,7 +99,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 סטרזבור	Strasbourg	6	1	exact	0	1742	Strasbourg (France)	 Q6602	2973783	48.58392	7.74553
 טינגן	Thiengen	6	1	corrected	0	76200	Waldshut-Tiengen (Germany)	Q505433	NULL	47.623055555556	8.2144444444444
 שלוניקי	Tessaloniki	5	1	fold_heb	1	103	Thessalonikē (Greece)	Q17151	734077	40.6402777777778	22.9355555555556
-קיטן	Koethen	5	1	fold_heb	1	384	Kutno (Poland)	Q202160	3094170	52.233333333333	19.366666666667
+קיטן	Koethen	5	1	corrected	0	490	Köthen (Germany)	Q1796771	2885237	51.7511111111111	11.9736111111111
 צפת	Safed	5	1	exact	0	377	Tsefat (Israel)	Q188336	293100	32.965833333	35.498333333
 ינה	Jena	4	1	exact	1	851	Jena (Germany)	Q3150	2895044	50.927222222222	11.586388888889
 פריבורג	Freiburg im Breisgau	4	1	exact	0	685	Freiburg im Breisgau (Germany)	Q2833	2925177	47.995	7.85
@@ -108,7 +108,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 קלה	Chufut Kale	4	1	corrected	0	18962	Chufut-Kale (Ukraine)	Q1017178		44.74102778	33.92446667
 ליריה	Liria	4	1	exact	0	12878	Liria (Spain)	Q23067	371372	39.6258293	-0.5961102
 ברקו	Barco	4	1	exact	0	26730	Barco (Italy)		8011175	45.37904	9.90003
-אדריאנופולי	Adrianople	4	1	fold_heb	0	86585	Dronfield (England)	Q2499345	NULL	53.3024	-1.4664
+אדריאנופולי	Adrianople	4	1	corrected	0	736	Edirne (Turkey)	Q43387	747712	41.67304	26.57361
 שלוניקי		4	1	fold_heb	1	103	Thessalonikē (Greece)	Q17151	734077	40.6402777777778	22.9355555555556
 גטינגן	Goettingen	4	1	fold_heb	1	936	Göttingen (Germany)	Q3033	2918632	51.533888888889	9.9355555555556
 לינויל	Luneville	4	1	fold_rom	0	16809	Lunéville (France)	Q208794	2997110	48.589444444444	6.5016666666667
@@ -152,7 +152,7 @@ bhb_place_heb	bhb_place_rom	n_records	matched	how	ambiguous	kima_id	kima_rom	wik
 וילהרמסדורף		2	1	fold_heb	0	19513	Wilhermsdorf (Germany)	Q541454	2808649	49.486388888889	10.718055555556
 מנטובה	Mantoua	1	1	exact	1	1627	Mantua (Italy)	Q6247	3174051	45.156388888889	10.791111111111
 אורטונה	Ortona	1	1	exact	0	8449	Ortona (Italy)	Q51256		42.355658333333	14.403594444444
-קופיל	Kopyl	1	1	fold_heb	1	6069	Cappel (Lower Saxony, Germany)	Q31928448		53.73333	8.58333
+קופיל	Kopyl	1	1	corrected	0	22494	Kapyl (Belarus)	Q200950	626956	53.15	27.091666666667
 אלס	Olesnica	1	1	exact	1	1928	Als Island (Denmark)	Q165383	2624789	54.983333333333	9.9166666666667
 סמורה	Zamora	1	1	exact	1	7505	Zamora (Spain)	Q15696		41.503333333333	-5.7555555555556
 שונצינו		1	1	exact	0	1739	Soncino (Italy)	Q42936	3166399	45.4	9.8666666666667

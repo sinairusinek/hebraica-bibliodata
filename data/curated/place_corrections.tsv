@@ -21,3 +21,7 @@ Wandsbeck	ונדסבק		(no exact match; spelling differs by one letter)	1691	Wa
 Poryck	פוריצק		(no exact match; Kima holds the modern Ukrainian name)	1651	Pavlivka (Ukraine)	Q4341611	8	unmatched_modern_name; BHB uses the Polish-era exonym.
 Danzig	דנציג		(no exact match; Kima holds the modern Polish name)	920	Gdańsk (Poland)	Q1792	2	unmatched_modern_name; BHB uses the German exonym.
 Linkoeping	לינצ'פינג		(no exact match; diacritic in Kima's form)	6457	Linköping (Sweden)	Q25413	1	unmatched_diacritic; Kima Linköping carries no GeoNames id, so geonames_id stays NULL.
+Fuerth	פירט	124	Porat (Israel)	167	Fürth (Germany)	Q3075	406	fold_collision_wrong_country; matres-lectionis folding made פירט collide with פורת (Porat). Israel sits INSIDE the lat 27-62/lon -11-45 plausibility box, so the geo check could not catch it. Largest single error in the set.
+Koethen	קיטן	202160	Kutno (Poland)	490	Köthen (Germany)	Q1796771	5	fold_collision_wrong_place; קיטן folded onto Kutno. Köthen (Anhalt) is the Hebrew press town.
+Adrianople	אדריאנופולי	2499345	Dronfield (England)	736	Edirne (Turkey)	Q43387	4	fold_collision_wrong_continent; Adrianople folded onto Dronfield. Edirne is the Ottoman press town.
+Kopyl	קופיל	31928448	Cappel (Lower Saxony, Germany)	22494	Kapyl (Belarus)	Q200950	1	fold_collision_wrong_country; קופיל folded onto Cappel. Kima 22494 is the settlement; 17472 is the raion.

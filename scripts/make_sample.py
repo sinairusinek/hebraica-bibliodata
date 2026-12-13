@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BHB = ROOT / "data" / "raw" / "bhb_new_le1800.jsonl.gz"
 KIMA = Path.home() / "Documents/GitHub/Kimatch/20250126KimaPlacesCSVx.csv"
 FALSE = ROOT / "data" / "derived" / "false_imprints.tsv"
+PROBE = ROOT / "data" / "derived" / "places_probe.tsv"
 CORR = ROOT / "data" / "curated" / "place_corrections.tsv"
 LATIN = re.compile(r"[A-Za-z]")
 
@@ -55,6 +56,26 @@ def corrections():
         return {}
     with open(CORR, encoding="utf-8") as fh:
         return {r["bhb_place_rom"]: r for r in csv.DictReader(fh, delimiter="\t")}
+
+
+def probe_places():
+    """(heb, rom) -> the probe's resolved place, as profile_places.py --fold left it.
+
+    The probe is the authority for place resolution; this script must not
+    re-derive it. Plain name equality here resolves fewer places than the probe
+    does, because the probe folds diacritics and Hebrew matres lectionis -- so
+    re-deriving understated coverage (Thessaloniki, Frankfurt am Main and
+    Dyhernfurth came through blank while the load files had their QIDs).
+
+    Regenerate the probe with --fold; without the flag it loses the fold matches
+    and this lookup silently returns fewer places.
+    """
+    if not PROBE.exists():
+        return {}
+    with open(PROBE, encoding="utf-8") as fh:
+        return {(r["bhb_place_heb"], r["bhb_place_rom"]): r
+                for r in csv.DictReader(fh, delimiter="\t")
+                if r.get("kima_id")}
 
 
 def false_imprints():
@@ -90,6 +111,7 @@ def main():
 
     bad = false_imprints()
     fix = corrections()
+    probe = probe_places()
 
     krom, kheb, by_id = defaultdict(list), defaultdict(list), {}
     for row in csv.DictReader(open(KIMA, encoding="utf-8")):
@@ -118,6 +140,16 @@ def main():
             k = by_id.get(fix[rom]["correct_kima_id"], {})
             suspect_place = not k
             corrected = f"CORRECTED from {fix[rom]['wrong_kima_name']}"
+        elif (heb, rom) in probe:
+            # the probe is the authority: it folds diacritics and matres
+            # lectionis, which plain name equality here does not. Without this
+            # the sample silently blanked Thessaloniki, Frankfurt am Main and
+            # Dyhernfurth, understating coverage against the real dataset.
+            pr = probe[(heb, rom)]
+            k = by_id.get(pr["kima_id"], {})
+            suspect_place = not k
+            if pr["how"].startswith("fold"):
+                corrected = f"matched by folding -> {pr['kima_rom']}"
         else:
             cands = krom.get(base(rom)) or kheb.get(base(heb)) or []
             ok = [c for c in cands if plausible(c)]

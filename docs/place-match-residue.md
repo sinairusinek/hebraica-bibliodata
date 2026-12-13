@@ -266,3 +266,57 @@ while `אזמיר` (İzmir, `Q35997`) carries the same romanisation for 65. One 
 two towns. `scripts/convert_to_cost.py` keys on the Hebrew + romanised **pair**,
 which is what actually identifies a BHB place — `951` supplies both by design.
 This is §5's normalisation error becoming a load-time failure.
+
+## 10. Folding has its own error class: the plausibility box cannot see it
+
+Found 2026-12-13 while regenerating the hackathon sample, *after* §9 declared the
+residue resolved. Folding buys coverage (82.3% → 99.7%, §4) but introduces
+collisions of its own, and the geographic check that caught the §8 errors is
+**blind to them**.
+
+`--fold` strips diacritics and Hebrew matres lectionis. That makes **פירט**
+(Fürth) collide with **פורת** (Porat, a moshav in Israel), and the match was taken:
+
+| BHB `951` | folded onto | records | correct target |
+|---|---|--:|---|
+| `פירט` Fuerth | Porat (Israel) `Q2776285` | **406** | Kima 167, Fürth `Q3075` |
+| `קיטן` Koethen | Kutno (Poland) `Q202160` | 5 | Kima 490, Köthen `Q1796771` |
+| `אדריאנופולי` Adrianople | Dronfield (England) `Q2499345` | 4 | Kima 736, Edirne `Q43387` |
+| `קופיל` Kopyl | Cappel (Germany) `Q31928448` | 1 | Kima 22494, Kapyl `Q200950` |
+
+Fürth is the **third-largest place in the corpus**. It was wrong in the committed
+load files for two sessions.
+
+**Why the §8 guard missed it.** The plausibility box is lat 27–62, lon −11–45.
+**Israel is inside it** (32.3, 34.9), as are Poland, England and Lower Saxony. A
+box drawn to catch Altona→Kansas and Guadalajara→Mexico cannot catch a fold
+collision that lands in Europe or the Levant. Geographic plausibility only ever
+excluded *continental* errors.
+
+**What would have caught it**, and should be the check from here:
+
+1. **A folded match deserves more scrutiny than an exact one**, because byte
+   equality no longer vouches for it. 29 places matched only after folding; 4
+   were wrong — a **14% error rate within that set**, against ~0 among exact
+   matches. (The probe now shows 25 `fold_*` rows, because the 4 corrected ones
+   read `corrected`; 29 is the pre-correction denominator.)
+   Audit folded matches by hand, highest `n_records` first.
+2. **Compare the match's country to the press's expected region.** Every error
+   here crosses a national border; none crosses the box.
+3. The probe's `ambiguous` column is **not** this signal — it is set on nearly
+   every row, including plain `exact` matches, so it flags nothing.
+
+Corrections are rows 23–26 of `data/curated/place_corrections.tsv`; the probe now
+reports all four as `corrected`. Wekelsdorf also folds wrongly (→ Kalsdorf,
+Austria) but is **not** corrected here: it is the withdrawn truncation case of
+§7 / the donations README, and belongs to Prague.
+
+### The sample generator was re-deriving place matching
+
+The same check exposed a second bug. `make_sample.py` resolved places itself with
+plain name equality instead of reading the probe, so the sample blanked
+Thessaloniki, Frankfurt am Main and Dyhernfurth — places whose QIDs were present
+in `data/cost/`. The sample therefore **understated coverage**: 167/200 rows with
+a QID where the data supports 199/200. It now reads `places_probe.tsv` as the
+authority. **Do not re-derive place matching in a second script** — regenerate the
+probe (with `--fold`) and read it.

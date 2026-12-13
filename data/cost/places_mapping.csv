@@ -33,34 +33,34 @@ BHB:קופנהגן / Copenhagen,28
 BHB:דנציג / Danzig,29
 BHB:פרנקפורט דמין / Frankfort on the Main,30
 BHB:פרנקפורט דמין / Frankfort on the main,30
-BHB:ברסלאו / Breslau,31
-BHB:גרודנו / Grodno,32
-BHB:קניגסברג / Koenigsberg,33
-BHB:ונדסבק / Wandsbeck,34
-BHB:צפת / Safed,35
-BHB:בולוניה / Bologna,36
-BHB:סביונטה / Riva,37
-BHB:ריוה דטרנטו / Riva,37
-BHB:קונסקה וולה / Konskowola,38
-BHB:לודווה / Lodeve,39
-BHB:קיטן / Koethen,40
-BHB:ורונה / Verona,41
-BHB:פירנצה / Florence,42
-BHB:ליפציג / Leipzig,43
-BHB:לינויל / Luneville,44
-BHB:מינקוביץ / Minkovtsy,45
-BHB:נירנברג / Nuernberg,46
-BHB:וילנה / Vilnius,47
-BHB:לשצ'וב / Laszczow,48
-BHB:רומא / Rome,49
-BHB:הומבורג / Homburg,50
-BHB:הומבורג / Honburg,50
-BHB:מץ / Metz,51
-BHB:הגנו / Haguenau,52
-BHB:ליריה / Liria,53
-BHB:אדינבורג / Edinburgh,54
-BHB:ברמן / Bremen,55
-BHB:אדריאנופולי / Adrianople,56
+BHB:קיטן / Koethen,31
+BHB:ברסלאו / Breslau,32
+BHB:גרודנו / Grodno,33
+BHB:קניגסברג / Koenigsberg,34
+BHB:ונדסבק / Wandsbeck,35
+BHB:צפת / Safed,36
+BHB:בולוניה / Bologna,37
+BHB:סביונטה / Riva,38
+BHB:ריוה דטרנטו / Riva,38
+BHB:קונסקה וולה / Konskowola,39
+BHB:לודווה / Lodeve,40
+BHB:קופיל / Kopyl,41
+BHB:ורונה / Verona,42
+BHB:פירנצה / Florence,43
+BHB:ליפציג / Leipzig,44
+BHB:לינויל / Luneville,45
+BHB:מינקוביץ / Minkovtsy,46
+BHB:נירנברג / Nuernberg,47
+BHB:וילנה / Vilnius,48
+BHB:לשצ'וב / Laszczow,49
+BHB:רומא / Rome,50
+BHB:הומבורג / Homburg,51
+BHB:הומבורג / Honburg,51
+BHB:מץ / Metz,52
+BHB:הגנו / Haguenau,53
+BHB:ליריה / Liria,54
+BHB:אדינבורג / Edinburgh,55
+BHB:ברמן / Bremen,56
 BHB:טרינו / Trino,57
 BHB:אופסלה / Uppsala,58
 BHB:לינצ'פינג / Linkoeping,59
@@ -70,57 +70,57 @@ BHB:נפולי / Naples,61
 BHB:ורשה / Warsaw,62
 BHB:אוגסבורג / Augsburg,63
 BHB:בראונשויג / Brunswick,64
-BHB:פירט / Fuerth,65
-BHB:מודנה / Modena,66
-BHB:הלה / Halle,67
-BHB:פריבורג / Freiburg im Breisgau,68
-BHB:ליבק / Luebeck,69
-BHB:רוסטוק / Rostock,70
-BHB:קסל / Kassel,71
-BHB:ספרד / Spain,72
-BHB:הידלברג / Heidelberg,73
-BHB:גטינגן / Goettingen,74
-BHB:אופנבך / Offenbach,75
+BHB:מודנה / Modena,65
+BHB:הלה / Halle,66
+BHB:פריבורג / Freiburg im Breisgau,67
+BHB:ליבק / Luebeck,68
+BHB:רוסטוק / Rostock,69
+BHB:קסל / Kassel,70
+BHB:ספרד / Spain,71
+BHB:הידלברג / Heidelberg,72
+BHB:גטינגן / Goettingen,73
+BHB:אופנבך / Offenbach,74
+BHB:פירט / Fuerth,75
 BHB:הדרנהים / Heddernheim,76
 BHB:רדלהים / Roedelheim,77
 BHB:קרקוב,78
 BHB:קרקוב / Cracow,78
 BHB:ינה / Jena,79
-BHB:קופיל / Kopyl,80
-BHB:אוקספורד / Oxford,81
-BHB:פייבה די סקו / Piove di Sacco,82
-BHB:קימבריג' / Cambridge,83
-BHB:תוניס / Tunis,84
-BHB:אזמיר / Izmir,85
-BHB:פולין / Poland,86
-BHB:לבוב / Lvov,87
-BHB:קלן / Cologne,88
-BHB:הג / Hague,89
-"BHB:הג / Hague, The",89
-BHB:Lublin,90
-BHB:לובלין,90
-BHB:לובלין / Lublin,90
-BHB:דמשק / Damascus,91
-BHB:איטליה / Italy,92
-BHB:מנטובה / Italy,92
-BHB:הנאו,93
-BHB:הנאו / Hanau,93
-BHB:טיבינגן / Tuebingen,94
-BHB:קונסטנץ / Constance,95
-BHB:וורמס / Worms,96
-BHB:גיסן / Giessen,97
-BHB:במברג / Bamberg,98
-BHB:נויביד / Neuwied,99
-BHB:פרנקפורט דאודר / Frankfort on the Oder,100
-BHB:קושטא,101
-BHB:קושטא / Istanbul,101
-BHB:קושטא / Izmir,101
-BHB:ביאלוזרקה / Belozerka,102
-BHB:גריפסולד / Greifswald,103
-BHB:פרנקר / Franeker,104
-BHB:שונצינו,105
-BHB:שונצינו / Soncino,105
-BHB:סביונטה / Sabbioneta,106
+BHB:אוקספורד / Oxford,80
+BHB:פייבה די סקו / Piove di Sacco,81
+BHB:קימבריג' / Cambridge,82
+BHB:תוניס / Tunis,83
+BHB:אזמיר / Izmir,84
+BHB:פולין / Poland,85
+BHB:לבוב / Lvov,86
+BHB:קלן / Cologne,87
+BHB:הג / Hague,88
+"BHB:הג / Hague, The",88
+BHB:Lublin,89
+BHB:לובלין,89
+BHB:לובלין / Lublin,89
+BHB:דמשק / Damascus,90
+BHB:איטליה / Italy,91
+BHB:מנטובה / Italy,91
+BHB:הנאו,92
+BHB:הנאו / Hanau,92
+BHB:טיבינגן / Tuebingen,93
+BHB:קונסטנץ / Constance,94
+BHB:וורמס / Worms,95
+BHB:גיסן / Giessen,96
+BHB:במברג / Bamberg,97
+BHB:נויביד / Neuwied,98
+BHB:פרנקפורט דאודר / Frankfort on the Oder,99
+BHB:קושטא,100
+BHB:קושטא / Istanbul,100
+BHB:קושטא / Izmir,100
+BHB:ביאלוזרקה / Belozerka,101
+BHB:גריפסולד / Greifswald,102
+BHB:פרנקר / Franeker,103
+BHB:שונצינו,104
+BHB:שונצינו / Soncino,104
+BHB:סביונטה / Sabbioneta,105
+BHB:אדריאנופולי / Adrianople,106
 BHB:פוריצק / Poryck,107
 BHB:אלטדורף / Altdorf,108
 BHB:לידן / Leiden,109

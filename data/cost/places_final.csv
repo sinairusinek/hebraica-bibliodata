@@ -33,6 +33,7 @@ BHB:קופנהגן / Copenhagen,Copenhagen (Denmark),Q1748,Copenhagen,2618425,55
 BHB:דנציג / Danzig,Gdańsk (Poland),Q1792,Gdańsk,3099434,54.3482907,18.6540233,Q36,920
 BHB:פרנקפורט דמין / Frankfort on the Main,Frankfurt am Main (Germany),Q1794,Frankfurt am Main,2925533,50.1105555555556,8.68222222222222,Q183,422
 BHB:פרנקפורט דמין / Frankfort on the main,Frankfurt am Main (Germany),Q1794,Frankfurt am Main,2925533,50.1105555555556,8.68222222222222,Q183,422
+BHB:קיטן / Koethen,Köthen (Germany),Q1796771,Köthen,2885237,51.7511111111111,11.9736111111111,Q183,490
 BHB:ברסלאו / Breslau,Wrocław (Poland),Q1799,Wrocław,3081368,51.11,17.0325,Q36,951
 BHB:גרודנו / Grodno,Hrodna (Belarus),Q181376,Hrodna,627904,53.666666666667,23.816666666667,Q184,882
 BHB:קניגסברג / Koenigsberg,Kaliningrad (Russia),Q1829,Kaliningrad,554234,54.716666666,20.5,Q159,405
@@ -43,7 +44,7 @@ BHB:סביונטה / Riva,Riva (Italy),Q194136,Riva,8949148,45.883333333333,10.8
 BHB:ריוה דטרנטו / Riva,Riva (Italy),Q194136,Riva,8949148,45.883333333333,10.85,Q38,7692
 BHB:קונסקה וולה / Konskowola,Końskowola (Poland),Q1959,Końskowola,768217,51.416666666667,22.05,Q36,175
 BHB:לודווה / Lodeve,Lodève (France),Q198650,Lodève,2997936,43.731666666667,3.3194444444444,Q142,10207
-BHB:קיטן / Koethen,Kutno (Poland),Q202160,Kutno,3094170,52.233333333333,19.366666666667,Q36,384
+BHB:קופיל / Kopyl,Kapyl (Belarus),Q200950,Kapyl,626956,53.15,27.091666666667,Q184,22494
 BHB:ורונה / Verona,Verona (Italy),Q2028,Verona,3164527,45.438158333,10.993741666,Q38,950
 BHB:פירנצה / Florence,Florence (Italy),Q2044,Florence,3176959,43.771388888889,11.254166666667,Q38,411
 BHB:ליפציג / Leipzig,Leipzig (Germany),Q2079,Leipzig,2879139,51.34,12.375,Q183,579
@@ -60,7 +61,6 @@ BHB:הגנו / Haguenau,Haguenau (France),Q22730,Haguenau,3014078,48.81666666666
 BHB:ליריה / Liria,Liria (Spain),Q23067,Liria,371372,39.6258293,-0.5961102,Q29,12878
 BHB:אדינבורג / Edinburgh,Edinburgh (Scotland),Q23436,Edinburgh,2650225,55.9533333333333,-3.18916666666667,Q145,748
 BHB:ברמן / Bremen,Bremen (Germany),Q24879,Bremen,2944388,53.0758333333333,8.80722222222222,Q183,580
-BHB:אדריאנופולי / Adrianople,Dronfield (England),Q2499345,Dronfield,,53.3024,-1.4664,Q145,86585
 BHB:טרינו / Trino,Trino (Italy),Q25213,Trino,3165165,45.195277777778,8.2961111111111,Q38,1745
 BHB:אופסלה / Uppsala,Uppsala (Sweden),Q25286,Uppsala,2666199,59.849760548324,17.638946597524,Q34,6296
 BHB:לינצ'פינג / Linkoeping,Linköping (Sweden),Q25413,Linköping,,58.409418037448,15.625656134134,Q34,6457
@@ -70,7 +70,6 @@ BHB:נפולי / Naples,Naples (Italy),Q2634,Naples,3172394,40.8358333333333,14.
 BHB:ורשה / Warsaw,Warsaw (Poland),Q270,Warsaw,756135,52.23,21.0111111111111,Q36,953
 BHB:אוגסבורג / Augsburg,Augsburg (Germany),Q2749,Augsburg,,48.371666666667,10.898333333333,Q183,6127
 BHB:בראונשויג / Brunswick,Braunschweig (Germany),Q2773,Braunschweig,,52.269166666667,10.521111111111,Q183,6796
-BHB:פירט / Fuerth,Porat (Israel),Q2776285,Porat,293908,32.2779,34.9489,Q801,124
 BHB:מודנה / Modena,Modena (Italy),Q279,Modena,6541461,44.64582,10.92572,Q38,153
 BHB:הלה / Halle,Halle an der Saale (Germany),Q2814,Halle an der Saale,,51.4827777777778,11.9697222222222,Q183,7281
 BHB:פריבורג / Freiburg im Breisgau,Freiburg im Breisgau (Germany),Q2833,Freiburg im Breisgau,2925177,47.995,7.85,Q183,685
@@ -81,12 +80,12 @@ BHB:ספרד / Spain,Spain,Q29,Spain,,40.2,-3.5,Q29,6471
 BHB:הידלברג / Heidelberg,Heidelberg (Germany),Q2966,Heidelberg,2907911,49.412222222222,8.71,Q183,10485
 BHB:גטינגן / Goettingen,Göttingen (Germany),Q3033,Göttingen,2918632,51.533888888889,9.9355555555556,Q183,936
 BHB:אופנבך / Offenbach,Offenbach am Main (Germany),Q3042,Offenbach am Main,3220975,50.1,8.7666666666667,Q183,8408
+BHB:פירט / Fuerth,Fürth (Germany),Q3075,Fürth,3220801,49.478333333333,10.990277777778,Q183,167
 BHB:הדרנהים / Heddernheim,"Heddernheim (Frankfurt am Main, Germany)",Q314062,Heddernheim,2908403,50.165277777778,8.6472222222222,Q183,324
 BHB:רדלהים / Roedelheim,Rödelheim (Germany),Q314187,Rödelheim,2846092,50.131666666667,8.6097222222222,Q183,1729
 BHB:קרקוב,Krakow (Poland),Q31487,Krakow,3094802,50.061388888889,19.937222222222,Q36,489
 BHB:קרקוב / Cracow,Krakow (Poland),Q31487,Krakow,3094802,50.061388888889,19.937222222222,Q36,489
 BHB:ינה / Jena,Jena (Germany),Q3150,Jena,2895044,50.927222222222,11.586388888889,Q183,851
-BHB:קופיל / Kopyl,"Cappel (Lower Saxony, Germany)",Q31928448,Cappel,,53.73333,8.58333,Q183,6069
 BHB:אוקספורד / Oxford,Oxford (England),Q34217,Oxford,,51.751944444444,-1.2577777777778,Q145,7996
 BHB:פייבה די סקו / Piove di Sacco,Piove di Sacco (Italy),Q34317,Piove di Sacco,3170657,45.297692,12.036814,Q38,18396
 BHB:קימבריג' / Cambridge,Cambridge (England),Q350,Cambridge,2653941,52.208055555556,0.1225,Q145,438
@@ -121,6 +120,7 @@ BHB:פרנקר / Franeker,Franeker (Netherlands),Q41974,Franeker,2755845,53.1875
 BHB:שונצינו,Soncino (Italy),Q42936,Soncino,3166399,45.4,9.8666666666667,Q38,1739
 BHB:שונצינו / Soncino,Soncino (Italy),Q42936,Soncino,3166399,45.4,9.8666666666667,Q38,1739
 BHB:סביונטה / Sabbioneta,Sabbioneta (Italy),Q43014,Sabbioneta,,44.999166666667,10.489722222222,Q38,8446
+BHB:אדריאנופולי / Adrianople,Edirne (Turkey),Q43387,Edirne,747712,41.67304,26.57361,Q43,736
 BHB:פוריצק / Poryck,Pavlivka (Ukraine),Q4341611,Pavlivka,697839,49.60864,38.70917,Q212,1651
 BHB:אלטדורף / Altdorf,"Altdorf (Nürnberger Land, Germany)",Q435295,Altdorf,,49.3875,11.356944444444,Q183,6499
 BHB:לידן / Leiden,Leiden (Netherlands),Q43631,Leiden,2751773,52.16,4.49,Q55,134

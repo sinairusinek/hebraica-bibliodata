@@ -111,7 +111,7 @@ the **corrections**, not the additions.
 | file / finding | rows | kind | state |
 |---|--:|---|---|
 | `variant_candidates.tsv` | 117 | new press spellings for places Kima has | 97 clean / 20 flagged |
-| `coordinate_candidates.tsv` | 1 | fills a wholly empty Kima row (Mezhirov 88897) | drafted, needs confirming |
+| `coordinate_candidates.tsv` | 2 | fills gaps in existing Kima rows (Mezhirov 88897, Oleksinets 26660) | drafted, needs confirming |
 | Lübeck GeoNames id | 1 | **correction** — Kima holds a wrong id | found, not written up |
 | `ambiguous_targets.tsv` | 21 | not a donation; city-vs-ghetto notes for Kima | informational |
 | `new_place_candidates.tsv` | 2 | **both withdrawn** — do not resurrect | closed |
@@ -124,6 +124,11 @@ corpus, and they are the most useful part of the package:
   but has **no `P1566`**, so only the QID and coordinates can be donated, never a
   GeoNames id. Kima's own romanisation also carries the typo `Ukriane`; mention
   it, don't silently fix it.
+- **Novyy Oleksinets, Kima 26660** — QID is NULL, but Kima *does* hold coordinates
+  and GeoNames 698884. `Q4326561` (Kremenets Raion, Ternopil Oblast) sits **~40 m**
+  from Kima's own coordinates, so this is confirmed geometrically, not by name —
+  the strongest row in the set. No Wikidata item claims GeoNames 698884, so Kima
+  can donate that id back to Wikidata in exchange. Also no `P1566` to take.
 - **Lübeck** — Kima's GeoNames id `2159409` is **Lubeck, Australia**. The QID is
   correct; only the GeoNames id is wrong. This is the clearest single error the
   project found in Kima and belongs in the hand-off explicitly. (It is also why

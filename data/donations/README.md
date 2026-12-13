@@ -7,8 +7,10 @@ Kima.** The Kima API is read-only and hand-off is manual, per `skills/kimatch/SK
 
 The original hypothesis — that BHB's German/Yiddish exonyms (Dyhernfurth, Danzig,
 Poryck…) were missing from Kima and were this project's contribution — **is false.**
-After checking NLI, **not one place in the dataset is missing from Kima.** The only
-contribution is a set of press *spellings* (`variant_candidates.tsv`).
+After checking NLI, **not one place in the dataset is missing from Kima.** The
+contribution is a set of press *spellings* (`variant_candidates.tsv`) plus two
+**corrections to gaps in Kima's own rows** (`coordinate_candidates.tsv`), which are
+worth more than the spellings.
 
 Checking the 150k-row variant table (not just place primaries) shows Kima already
 holds the Hebrew-script forms, *including BHB's exact spellings*:
@@ -59,6 +61,25 @@ source catalogue before proposing any new place.
 ### `variant_candidates.tsv` — 117 rows, 97 clean / 20 flagged
 BHB `260 $a` transcribed spellings absent from Kima for a place Kima already has.
 This is the genuine (if modest) contribution: press spellings, not normalised forms.
+
+### `coordinate_candidates.tsv` — 2 rows
+
+Kima rows that BHB's work can fill in. Neither is a new place; both are **gaps in
+existing Kima records**, which is why they are the most useful thing here.
+
+| Kima | place | what Kima lacks | proposed | evidence |
+|--:|---|---|---|---|
+| 88897 | Mezhirov | QID, GeoNames, lat **and** lon — the row is wholly empty | `Q4288782` | Podolian Mezhyriv, consistent with an 18th-c. press in the region |
+| 26660 | Novyy Oleksinets | QID only | `Q4326561` | Kima's own coordinates match the QID's to **~40 m** |
+
+Oleksinets is the stronger of the two: Kima already holds 49.83877/25.49521 and
+GeoNames 698884, and `Q4326561` (Kremenets Raion, Ternopil Oblast) sits 40 m away,
+so the identification is confirmed by **coordinates rather than by name**. No
+Wikidata item claims GeoNames 698884, so there is no competing identification —
+and Kima can donate that GeoNames id *to* Wikidata in return.
+
+Neither QID carries a `P1566`, so **no GeoNames id can be donated from Wikidata**
+in either case.
 
 ### `ambiguous_targets.tsv` — 21 rows
 `951` values with more than one plausible Kima target. Mostly **city vs. its Ghetto**
