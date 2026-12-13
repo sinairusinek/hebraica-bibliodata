@@ -210,11 +210,20 @@ Open:
    8,469 of 10,774 records, 78.6%; the key is derivable from the MMS id, so no
    lookup is needed — the old ULI Aleph endpoint is dead). Whether this actually
    saves rematching is still open: the DiJeSt sheet is the matched subset only.
-4. **Define "Central Europe."** BHB's largest imprint places are Venice, Amsterdam,
+4. **Reconcile GeoNames against Wikidata.** Our Wikidata ids are far more
+   reliable than our GeoNames ids: of the 187 matched places with a valid QID,
+   only 155 carry a GeoNames id and **32 (679 records) have none**. Verify the
+   155 against Wikidata `P1566` and derive the missing 32 from it. Note some QIDs
+   return two GeoNames ids (e.g. `Q6837` Wittenberg), so a take-first rule is not
+   safe. See [docs/target-schema.md](docs/target-schema.md) for why this matters
+   at load time (`geonames_id` is UNIQUE).
+5. **Define "Central Europe."** BHB's largest imprint places are Venice, Amsterdam,
    Istanbul and Thessaloniki — a Jewish print geography that does not respect the
    Action's boundaries. Whether to filter to the Action's remit or carry the whole
    set and let the comparison show the difference is a question for the group.
-5. Agree the contribution shape with the `cost-biblio-ds` maintainers.
+6. Agree the contribution shape with the `cost-biblio-ds` maintainers — the
+   schema itself is settled ([docs/target-schema.md](docs/target-schema.md));
+   only the delivery format is open.
 
 ## Licence and credit
 
